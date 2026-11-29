@@ -34,6 +34,16 @@ public/models/workstation.glb   Compressed 3D desk (1.4 MB)
 public/images/                  Photo, logo, hero poster, project screenshot
 ```
 
+## The working PC (hero)
+
+- **Monitor** runs "Moiz OS" (`components/three/MoizOS.ts`), drawn live onto the screen texture:
+  boot screen, desktop, taskbar with real clock, and apps — AI Studio (live dashboard),
+  About, Projects (click to open links), Skills, Experience, Contact and a Terminal.
+- **Click the monitor** → camera flies to the screen; click apps, type in the terminal
+  (`help`, `about`, `skills`, `projects`, `open 1`, `contact`, `exit` …). **Esc** leaves.
+- **Click the PC tower** (or the Power pill) → power off/on with a BIOS boot sequence.
+- Case/CPU/GPU fans spin, keyboard has an RGB wave, RGB lights pulse; all stop when powered off.
+
 ## Editing content
 
 Edit `components/data.ts` only — every section reads from it.

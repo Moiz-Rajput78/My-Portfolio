@@ -15,6 +15,8 @@ export default function Hero() {
   const [ready, setReady] = useState(false);
   const [stageRef, inView] = useInView<HTMLDivElement>("0px");
   const isLight = useIsLight();
+  const [zoomed, setZoomed] = useState(false);
+  const [power, setPower] = useState(true);
 
   useEffect(() => {
     const evaluate = () => {
@@ -29,6 +31,11 @@ export default function Hero() {
     return () => [mq, mq2, rm].forEach((m) => m.removeEventListener("change", evaluate));
   }, []);
 
+  // Leaving the hero while using the computer exits it.
+  useEffect(() => {
+    if (!inView && zoomed) setZoomed(false);
+  }, [inView, zoomed]);
+
   const fallBack = useCallback(() => {
     setMode("poster");
     setReady(false);
@@ -38,7 +45,10 @@ export default function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative mx-auto flex min-h-[100svh] w-full flex-col overflow-hidden md:h-[100svh] md:min-h-[720px]">
       {/* Intro copy */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl gap-5 px-4 pt-[104px] sm:px-8 md:pt-[120px]">
+      <div
+        className={`relative z-10 mx-auto flex w-full max-w-7xl gap-5 px-4 pt-[104px] transition-opacity duration-500 sm:px-8 md:pt-[120px] ${zoomed ? "pointer-events-none opacity-0" : ""}`}
+        aria-hidden={zoomed || undefined}
+      >
         <div className="mt-3 flex flex-col items-center">
           <span className="h-5 w-5 rounded-full bg-gradient-to-br from-cyan to-violet shadow-[0_0_20px_rgb(var(--c-cyan)/0.8)]" />
           <span className="h-44 w-1 bg-gradient-to-b from-violet via-blue to-transparent sm:h-72" />
@@ -98,19 +108,50 @@ export default function Hero() {
         {mode === "3d" && (
           <div className={`absolute inset-0 transition-opacity duration-1000 ${ready ? "opacity-100" : "opacity-90"}`}>
             <SceneBoundary onError={fallBack}>
-              <WorkstationCanvas compact={compact} isLight={isLight} running={inView} onReady={onReady} onLost={fallBack} />
+              <WorkstationCanvas
+                compact={compact}
+                isLight={isLight}
+                running={inView}
+                zoomed={zoomed}
+                power={power}
+                onZoom={setZoomed}
+                onPower={setPower}
+                onReady={onReady}
+                onLost={fallBack}
+              />
             </SceneBoundary>
           </div>
         )}
-        {mode === "3d" && ready && (
-          <p className="pointer-events-none absolute bottom-28 right-6 hidden font-mono text-[10px] uppercase tracking-[0.2em] text-dim md:block">
-            ⟲ Drag to rotate
-          </p>
+        {mode === "3d" && ready && !zoomed && (
+          <div className="absolute bottom-24 right-6 z-10 hidden flex-col items-end gap-2 md:flex">
+            <p className="pointer-events-none rounded-full border border-line/15 bg-bg/60 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted backdrop-blur">
+              🖱 Click the monitor to use my PC · ⟲ drag to rotate
+            </p>
+            <button
+              type="button"
+              onClick={() => setPower((p) => !p)}
+              className="inline-flex items-center gap-2 rounded-full border border-line/20 bg-bg/60 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted backdrop-blur transition hover:border-cyan/50 hover:text-fg"
+              aria-pressed={power}
+            >
+              <span className={`h-2 w-2 rounded-full ${power ? "bg-emerald-400 shadow-[0_0_8px_#34d399]" : "bg-rose-500"}`} />
+              ⏻ Power {power ? "on" : "off"} — or click the PC
+            </button>
+          </div>
+        )}
+        {mode === "3d" && zoomed && (
+          <div className="absolute inset-x-0 top-[84px] z-20 flex flex-wrap items-center justify-center gap-3 px-4">
+            <button type="button" onClick={() => setZoomed(false)} className="btn-ghost h-10 px-4 text-[13px]">
+              ← Exit computer <kbd className="ml-1 rounded border border-line/30 px-1.5 font-mono text-[10px] text-dim">Esc</kbd>
+            </button>
+            <p className="rounded-full border border-line/15 bg-bg/70 px-3 py-2 font-mono text-[11px] text-muted backdrop-blur">
+              Click the apps on the screen · type to use the terminal
+            </p>
+          </div>
         )}
       </div>
 
       {/* scroll indicator */}
-      <div className="relative z-10 mt-auto flex w-full justify-center pb-8 md:absolute md:bottom-8 md:pb-0">
+      <div className={`relative z-10 mt-auto flex w-full justify-center pb-8 transition-opacity md:absolute md:bottom-8 md:pb-0 ${zoomed ? "pointer-events-none opacity-0" : ""}`}>
         <a href="#about" aria-label="Scroll to About section" className="grid h-[64px] w-[35px] place-items-start justify-center rounded-3xl border-4 border-muted/60 p-2">
           <span className="block h-3 w-3 rounded-full bg-muted" style={{ animation: "scroll-dot 1.5s ease-in-out infinite" }} />
         </a>
