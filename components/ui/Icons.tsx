@@ -59,30 +59,3 @@ export const CheckIcon = (p: P) => (
     <path d="m5 12 5 5L20 7" />
   </svg>
 );
-
-export const AreaIcon = ({ area, ...p }: P & { area: "ai" | "web" | "support" }) => {
-  if (area === "ai")
-    return (
-      <svg {...base} fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" {...p}>
-        <circle cx="12" cy="12" r="3" />
-        <circle cx="4.5" cy="6" r="1.6" />
-        <circle cx="19.5" cy="6" r="1.6" />
-        <circle cx="4.5" cy="18" r="1.6" />
-        <circle cx="19.5" cy="18" r="1.6" />
-        <path d="M6 7l3.6 3M18 7l-3.6 3M6 17l3.6-3M18 17l-3.6-3" />
-      </svg>
-    );
-  if (area === "web")
-    return (
-      <svg {...base} fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" {...p}>
-        <rect x="2.5" y="4" width="19" height="16" rx="2.5" />
-        <path d="M2.5 8.5h19M9 13l-2 2 2 2M15 13l2 2-2 2" />
-      </svg>
-    );
-  return (
-    <svg {...base} fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" {...p}>
-      <path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
-      <path d="M18 9h2a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.5L16 18h-4" />
-    </svg>
-  );
-};

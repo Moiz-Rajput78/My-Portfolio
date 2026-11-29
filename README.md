@@ -1,6 +1,6 @@
 # Abdul Moiz — 3D Developer Portfolio (2026)
 
-"The digital universe of an AI & full-stack developer". Next.js 14 (App Router) + React Three Fiber + Tailwind.
+AI Automation & Full-Stack Developer portfolio. Next.js 14 (App Router) + React Three Fiber + Drei + Tailwind.
 
 ## Run
 
@@ -13,25 +13,25 @@ npm run build      # production build
 npm start          # serve the production build
 ```
 
-Deploy: push to the GitHub repo connected to Vercel, or `vercel --prod`.
+Deploy: push the `3d-portfolio` branch — Vercel builds it automatically.
 
 ## Structure
 
 ```
-app/
-  layout.tsx          SEO metadata, JSON-LD, theme boot script, fonts
-  page.tsx            Server-rendered page composing all sections
-  globals.css         Design tokens (dark/light), glass, tilt, reveal, loader, reduced-motion
+app/              layout.tsx (SEO, JSON-LD, theme boot) · page.tsx · globals.css
 components/
-  data.ts             ALL content: profile, links, projects, skills, education, areas
-  Loader.tsx          Intro animation (first visit per session)
-  Nav.tsx             Header, active section, scroll progress, theme toggle, mobile menu
-  Hero.tsx            Hero copy + 3D/fallback switching, lazy-loads the scene
-  HeroFallback.tsx    Lightweight SVG version (phones, reduced motion, no WebGL)
-  three/HeroScene.tsx React Three Fiber scene (AI / Web / Support clusters)
-  About.tsx  Skills.tsx  Projects.tsx  ProjectVisual.tsx  Experience.tsx  Education.tsx  Contact.tsx
-  ui/                 Reveal, Tilt, SectionHeading, Icons
-public/images/        Pic.png (profile photo), mr-logo.png
+  data.ts         ALL content: profile, links, services, timeline, projects, skills
+  techIcons.ts    Brand logos (Simple Icons, CC0) for the 3D tech balls
+  Hero.tsx        Intro + 3D workstation (poster image on phones / no WebGL)
+  About.tsx       Overview + profile card + tilting service cards
+  Experience.tsx  Vertical timeline (work + education)
+  Tech.tsx        3D tech balls (one WebGL canvas) + skill groups
+  Projects.tsx    Filterable project cards
+  Contact.tsx     Working contact form (FormSubmit) + AI globe + stars + footer
+  three/          Workstation, TechBalls, AIGlobe, Stars, parts (shared 3D pieces)
+  ui/             Reveal, Tilt, SectionHeading, Icons, three-utils
+public/models/workstation.glb   Compressed 3D desk (1.4 MB)
+public/images/                  Photo, logo, hero poster, project screenshot
 ```
 
 ## Editing content
@@ -39,9 +39,20 @@ public/images/        Pic.png (profile photo), mr-logo.png
 Edit `components/data.ts` only — every section reads from it.
 Note: the Todo repo URL ends with a `.` on purpose (`ToDo-Application.` is the real repo name).
 
+## Contact form
+
+Messages go to the email in `components/data.ts` via FormSubmit (no backend, no API keys).
+The very first submission sends an **"Activate Form"** email to that inbox — click it once.
+
 ## Performance / accessibility
 
-- WebGL only loads on screens ≥ 768px with WebGL support, and not when reduced motion, data-saver or very low-end hardware is detected; otherwise the SVG fallback is shown.
-- The render loop pauses when the hero is off-screen; DPR is capped at 1.75.
+- 3D only loads where WebGL works and reduced motion / data-saver are off; the hero model loads on screens ≥ 768px (phones get a pre-rendered image).
+- All tech balls share one WebGL canvas; every canvas pauses when it is off-screen.
 - All content is server-rendered (SEO); scroll reveals only hide content when JS runs.
 - Reduced motion disables tilt, reveals, the loader and animations.
+
+## Credits
+
+- 3D model: "Gaming Desktop PC" by Yolala1232 — CC-BY-4.0 (screen texture replaced with an AI dashboard). Credit is shown in the footer.
+- Logos: Simple Icons — CC0.
+- Layout inspired by ladunjexa/reactjs18-3d-portfolio (MIT).

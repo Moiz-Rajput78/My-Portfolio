@@ -12,7 +12,7 @@ export const PROFILE = {
   tagline:
     "I build intelligent AI-powered systems, automate workflows, develop modern web applications, and create solutions that solve real-world problems.",
   location: "Pakistan",
-  email: "moiz29943@email.com",
+  email: "moiz29943@gmail.com",
   github: "https://github.com/Moiz-Rajput78",
   linkedin: "https://www.linkedin.com/in/moiz-rajput-4a84a0429/",
   photo: "/images/Pic.png",
@@ -20,13 +20,133 @@ export const PROFILE = {
   site: "https://moizrajput.vercel.app",
 } as const;
 
+/** FormSubmit endpoint — messages from the contact form are delivered to PROFILE.email. */
+export const CONTACT_ENDPOINT = `https://formsubmit.co/ajax/${PROFILE.email}`;
+
 export const NAV_LINKS = [
   { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "work", label: "Work" },
   { id: "experience", label: "Experience" },
   { id: "education", label: "Education" },
+  { id: "skills", label: "Skills" },
+  { id: "work", label: "Work" },
   { id: "contact", label: "Contact" },
+] as const;
+
+/* ------------------------------------------------------------------ */
+/* About — service cards                                               */
+/* ------------------------------------------------------------------ */
+
+export type ServiceIcon = "ai" | "agent" | "web" | "support";
+
+export const SERVICES: { title: string; desc: string; icon: ServiceIcon; colors: [string, string] }[] = [
+  {
+    title: "AI Automation",
+    desc: "Automating business workflows so repetitive work runs on its own.",
+    icon: "ai",
+    colors: ["#22d3ee", "#3b82f6"],
+  },
+  {
+    title: "AI Agents & Integrations",
+    desc: "LLM agents, RAG assistants and AI features inside real products.",
+    icon: "agent",
+    colors: ["#a855f7", "#22d3ee"],
+  },
+  {
+    title: "Full-Stack Web Development",
+    desc: "Frontend and backend apps with Next.js, TypeScript, Flask and Express.",
+    icon: "web",
+    colors: ["#3b82f6", "#a855f7"],
+  },
+  {
+    title: "Customer & Technical Support",
+    desc: "Clear communication, issue resolution and support workflows.",
+    icon: "support",
+    colors: ["#d946ef", "#3b82f6"],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Experience + education timeline                                     */
+/* ------------------------------------------------------------------ */
+
+export type TimelineEntry = {
+  kind: "work" | "education";
+  title: string;
+  place: string;
+  date: string;
+  color: string;
+  points: string[];
+  current?: boolean;
+};
+
+export const TIMELINE: TimelineEntry[] = [
+  {
+    kind: "work",
+    title: "AI Automation, Web Development & Customer Support",
+    place: "Software House",
+    date: "Present",
+    color: "#22d3ee",
+    current: true,
+    points: [
+      "Building AI automations for business workflows and integrating AI models and agents into applications.",
+      "Developing frontend interfaces and backend services for web applications.",
+      "Communicating with customers, providing technical support and resolving issues.",
+      "Managing support workflows end to end and turning requirements into working features.",
+    ],
+  },
+  {
+    kind: "education",
+    title: "Bachelor of Science in Computer Science",
+    place: "CAS University • UoG • Currently Studying",
+    date: "2026 — Present",
+    color: "#a855f7",
+    current: true,
+    points: ["Focused on AI, full-stack development and computer vision."],
+  },
+  {
+    kind: "education",
+    title: "Intermediate • Pre-Engineering",
+    place: "KIPS College",
+    date: "2021 — 2023",
+    color: "#3b82f6",
+    points: ["Pre-engineering foundation with mathematics and physics."],
+  },
+  {
+    kind: "education",
+    title: "Matriculation • Computer Science",
+    place: "ASF Public School",
+    date: "2019 — 2021",
+    color: "#6366f1",
+    points: ["Early focus on programming and CS fundamentals."],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Tech balls — ids refer to components/techIcons.ts. Every item comes */
+/* from the skills list or a project's tech stack.                     */
+/* ------------------------------------------------------------------ */
+
+export const TECH_BALLS = [
+  "python",
+  "javascript",
+  "typescript",
+  "html",
+  "css",
+  "nextjs",
+  "react",
+  "tailwind",
+  "flask",
+  "express",
+  "fastapi",
+  "sqlite",
+  "prisma",
+  "git",
+  "github",
+  "pytorch",
+  "opencv",
+  "pandas",
+  "huggingface",
+  "ollama",
 ] as const;
 
 export const HERO_STATS = [
@@ -34,58 +154,6 @@ export const HERO_STATS = [
   { value: "95.32%", label: "mAP@50" },
   { value: "2026", label: "Available" },
 ] as const;
-
-/* ------------------------------------------------------------------ */
-/* Core professional areas (hero 3D clusters + experience section)     */
-/* ------------------------------------------------------------------ */
-
-export type AreaKey = "ai" | "web" | "support";
-
-export const AREAS: {
-  key: AreaKey;
-  label: string;
-  short: string;
-  color: string;
-  summary: string;
-  points: string[];
-}[] = [
-  {
-    key: "ai",
-    label: "AI Automation",
-    short: "AI",
-    color: "#22d3ee",
-    summary: "AI agents, integrations and automated workflows that take repetitive work off people's plates.",
-    points: [
-      "Building AI automations for business workflows",
-      "Integrating AI models and agents into applications",
-      "Connecting tools and data into automated pipelines",
-    ],
-  },
-  {
-    key: "web",
-    label: "Web Development",
-    short: "WEB",
-    color: "#3b82f6",
-    summary: "Frontend and backend development of modern web applications.",
-    points: [
-      "Developing frontend interfaces and backend services",
-      "Building and maintaining web applications",
-      "Turning requirements into working features",
-    ],
-  },
-  {
-    key: "support",
-    label: "Customer Support",
-    short: "SUPPORT",
-    color: "#a855f7",
-    summary: "Technical and customer support: understanding issues and getting them resolved.",
-    points: [
-      "Communicating with customers on their requirements",
-      "Providing technical support and resolving issues",
-      "Managing support workflows end to end",
-    ],
-  },
-];
 
 /* ------------------------------------------------------------------ */
 /* Projects                                                            */
@@ -117,6 +185,8 @@ export type Project = {
   filter: ProjectFilter[];
   visual: ProjectVisual;
   accent: [string, string];
+  /** Optional real screenshot in /public. */
+  image?: string;
 };
 
 export const PROJECTS: Project[] = [
@@ -135,6 +205,7 @@ export const PROJECTS: Project[] = [
     filter: ["AI", "Full-Stack"],
     visual: "agent",
     accent: ["#22d3ee", "#3b82f6"],
+    image: "/images/projects/ai-task-bot.webp",
   },
   {
     id: "docmind",

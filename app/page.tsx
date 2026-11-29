@@ -1,12 +1,11 @@
 import About from "@/components/About";
 import Contact from "@/components/Contact";
-import Education from "@/components/Education";
 import Experience from "@/components/Experience";
 import Hero from "@/components/Hero";
 import Loader from "@/components/Loader";
 import Nav from "@/components/Nav";
 import Projects from "@/components/Projects";
-import Skills from "@/components/Skills";
+import Tech from "@/components/Tech";
 
 /**
  * Server-rendered page: all content is in the initial HTML (good for SEO);
@@ -25,13 +24,12 @@ export default function Page() {
         Skip to content
       </a>
       <Nav />
-      <main id="main" className="relative z-10">
+      <main id="main" className="relative z-10 overflow-x-clip">
         <Hero />
         <About />
-        <Skills />
-        <Projects />
         <Experience />
-        <Education />
+        <Tech />
+        <Projects />
         <Contact />
       </main>
     </>

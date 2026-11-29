@@ -8,10 +8,12 @@ type Props = {
   delay?: number;
   className?: string;
   style?: CSSProperties;
+  /** Entrance direction (default: up). */
+  from?: "up" | "left" | "right" | "zoom";
 };
 
 /** Fades/slides content in the first time it enters the viewport. Content is visible without JS. */
-export default function Reveal({ children, as: Tag = "div", delay = 0, className = "", style }: Props) {
+export default function Reveal({ children, as: Tag = "div", delay = 0, className = "", style, from = "up" }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -37,7 +39,7 @@ export default function Reveal({ children, as: Tag = "div", delay = 0, className
   }, []);
 
   return (
-    <Tag ref={ref} className={`reveal ${className}`} style={{ ...style, ["--d" as string]: `${delay}ms` }}>
+    <Tag ref={ref} className={`reveal ${from !== "up" ? `reveal-${from}` : ""} ${className}`} style={{ ...style, ["--d" as string]: `${delay}ms` }}>
       {children}
     </Tag>
   );

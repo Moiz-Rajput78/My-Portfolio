@@ -1,22 +1,79 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
-import { NAV_LINKS, PROFILE } from "./data";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { CONTACT_ENDPOINT, NAV_LINKS, PROFILE } from "./data";
 import { ArrowUpRight, CheckIcon, CopyIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./ui/Icons";
 import Reveal from "./ui/Reveal";
-import Tilt from "./ui/Tilt";
+import { SceneBoundary, supports3D, useInView, useIsLight } from "./ui/three-utils";
 
-type Card = { label: string; value: string; href: string; icon: ReactNode; color: string; external: boolean };
+const AIGlobeCanvas = dynamic(() => import("./three/AIGlobe"), { ssr: false });
+const StarsCanvas = dynamic(() => import("./three/Stars"), { ssr: false });
 
-const CARDS: Card[] = [
-  { label: "Email", value: PROFILE.email, href: `mailto:${PROFILE.email}`, icon: <MailIcon width={20} height={20} />, color: "#22d3ee", external: false },
-  { label: "GitHub", value: "Moiz-Rajput78", href: PROFILE.github, icon: <GitHubIcon width={20} height={20} />, color: "#3b82f6", external: true },
-  { label: "LinkedIn", value: "moiz-rajput", href: PROFILE.linkedin, icon: <LinkedInIcon width={20} height={20} />, color: "#a855f7", external: true },
+type Status = { kind: "idle" | "sending" | "sent" | "error"; message?: string };
+
+const LINKS: { label: string; value: string; href: string; icon: ReactNode; color: string; external: boolean }[] = [
+  { label: "Email", value: PROFILE.email, href: `mailto:${PROFILE.email}`, icon: <MailIcon />, color: "#22d3ee", external: false },
+  { label: "GitHub", value: "Moiz-Rajput78", href: PROFILE.github, icon: <GitHubIcon />, color: "#3b82f6", external: true },
+  { label: "LinkedIn", value: "moiz-rajput", href: PROFILE.linkedin, icon: <LinkedInIcon />, color: "#a855f7", external: true },
 ];
 
+const inputCls =
+  "w-full rounded-xl border border-line/15 bg-bg/70 px-5 py-4 text-[15px] font-medium text-fg outline-none transition placeholder:text-dim focus:border-cyan/60 focus:ring-2 focus:ring-cyan/20";
+
 export default function Contact() {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [copied, setCopied] = useState(false);
+  const [use3D, setUse3D] = useState(false);
+  const [sectionRef, inView] = useInView<HTMLElement>("200px");
+  const isLight = useIsLight();
+
+  useEffect(() => setUse3D(supports3D(0)), []);
+
+  const update = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const honey = (e.currentTarget.elements.namedItem("_honey") as HTMLInputElement | null)?.value;
+    if (honey) return; // bot
+    if (!form.name.trim() || !form.email.trim() || form.message.trim().length < 5) {
+      setStatus({ kind: "error", message: "Please fill in your name, a valid email and a message." });
+      return;
+    }
+    setStatus({ kind: "sending" });
+    try {
+      const res = await fetch(CONTACT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          _subject: `Portfolio message from ${form.name}`,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
+      const ok = res.ok && (data.success === true || data.success === "true");
+      if (ok) {
+        setStatus({ kind: "sent", message: "Thank you! I'll get back to you as soon as possible." });
+        setForm({ name: "", email: "", message: "" });
+      } else if (data.message && /activat/i.test(data.message)) {
+        // FormSubmit: first message ever — owner must click the activation email once.
+        setStatus({ kind: "error", message: `The form is being activated. Please email me directly at ${PROFILE.email} for now.` });
+      } else {
+        setStatus({
+          kind: "error",
+          message: `Couldn't send right now${data.message ? ` (${data.message})` : ""}. Please email me directly at ${PROFILE.email}.`,
+        });
+      }
+    } catch {
+      setStatus({ kind: "error", message: `Network error. Please email me directly at ${PROFILE.email}.` });
+    }
+  };
 
   const copyEmail = async () => {
     try {
@@ -29,73 +86,105 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative pt-24 md:pt-32">
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <Reveal>
-          <div className="glass relative overflow-hidden rounded-[32px] p-6 sm:p-10 md:p-14">
-            <div className="pointer-events-none absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-blue/25 blur-[100px]" />
-            <div className="pointer-events-none absolute -bottom-40 -left-20 h-[380px] w-[380px] rounded-full bg-violet/20 blur-[100px]" />
+    <section ref={sectionRef} id="contact" aria-labelledby="contact-title" className="relative z-0 overflow-hidden pt-24 md:pt-32">
+      {use3D && (
+        <div className="absolute inset-0 -z-10">
+          <StarsCanvas running={inView} color={isLight ? "#6d28d9" : "#c4b5fd"} />
+        </div>
+      )}
 
-            <div className="relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-              <div>
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-[11px] text-dim">06</span>
-                  <span className="h-px w-10 bg-gradient-to-r from-cyan to-transparent" />
-                  <span className="eyebrow">Get In Touch — 2026</span>
-                </div>
-                <h2 id="contact-title" className="mt-5 font-display text-[40px] font-bold leading-[0.98] tracking-[-0.04em] sm:text-[56px] md:text-[68px]">
-                  Have a project <br className="hidden sm:block" />
-                  <span className="text-grad">in mind?</span>
-                </h2>
-                <p className="mt-5 max-w-md text-[15.5px] leading-[1.75] text-muted">
-                  Let&apos;s build something great together — AI automations, full-stack web apps, or support workflows that
-                  actually scale.
-                </p>
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <a href={`mailto:${PROFILE.email}`} className="btn-primary max-w-full">
-                    <MailIcon /> <span className="truncate">{PROFILE.email}</span>
-                  </a>
-                  <button type="button" onClick={copyEmail} className="btn-ghost h-12 px-4" aria-live="polite">
-                    {copied ? <CheckIcon /> : <CopyIcon />}
-                    {copied ? "Copied!" : "Copy email"}
-                  </button>
-                </div>
+      <div className="mx-auto flex max-w-7xl flex-col-reverse gap-10 px-4 md:px-8 xl:flex-row">
+        {/* Form */}
+        <Reveal from="left" className="xl:flex-[0.8]">
+          <div className="glass rounded-3xl p-6 sm:p-8">
+            <p className="eyebrow">Get in touch</p>
+            <h2 id="contact-title" className="mt-2 font-display text-[40px] font-bold leading-none tracking-[-0.03em] sm:text-[56px]">
+              Contact<span className="text-grad">.</span>
+            </h2>
+            <p className="mt-3 text-[14.5px] leading-[1.7] text-muted">
+              Have a project in mind? Let&apos;s build something great together — AI automations, full-stack web apps or support
+              workflows.
+            </p>
+
+            <form onSubmit={onSubmit} className="mt-8 flex flex-col gap-6" noValidate>
+              <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+              <label className="flex flex-col">
+                <span className="mb-3 font-medium text-fg">Your Name</span>
+                <input name="name" type="text" required autoComplete="name" value={form.name} onChange={update("name")} placeholder="What's your good name?" className={inputCls} />
+              </label>
+              <label className="flex flex-col">
+                <span className="mb-3 font-medium text-fg">Your Email</span>
+                <input name="email" type="email" required autoComplete="email" value={form.email} onChange={update("email")} placeholder="What's your email address?" className={inputCls} />
+              </label>
+              <label className="flex flex-col">
+                <span className="mb-3 font-medium text-fg">Your Message</span>
+                <textarea name="message" required rows={6} value={form.message} onChange={update("message")} placeholder="What do you want to say?" className={`${inputCls} resize-y`} />
+              </label>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <button type="submit" disabled={status.kind === "sending"} className="btn-primary disabled:cursor-wait disabled:opacity-70">
+                  {status.kind === "sending" ? (
+                    <>
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> Sending…
+                    </>
+                  ) : (
+                    "Send Message"
+                  )}
+                </button>
+                <button type="button" onClick={copyEmail} className="btn-ghost h-12 px-4">
+                  {copied ? <CheckIcon /> : <CopyIcon />}
+                  {copied ? "Copied!" : "Copy email"}
+                </button>
               </div>
 
-              <ul className="grid gap-4">
-                {CARDS.map((c, i) => (
-                  <Reveal as="li" key={c.label} delay={i * 90}>
-                    <Tilt max={6} className="rounded-2xl">
-                      <a
-                        href={c.href}
-                        {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className="group flex items-center gap-4 rounded-2xl border border-line/15 bg-bg/50 p-4 transition duration-300 hover:-translate-y-0.5 sm:p-5"
-                       
-                      >
-                        <span
-                          className="grid h-12 w-12 shrink-0 place-items-center rounded-xl transition duration-300 group-hover:scale-110"
-                          style={{ background: `${c.color}1f`, color: c.color, boxShadow: `0 0 30px -10px ${c.color}` }}
-                        >
-                          {c.icon}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-dim">{c.label}</span>
-                          <span className="mt-0.5 block truncate text-[15px] font-medium">{c.value}</span>
-                        </span>
-                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line/20 text-muted transition duration-300 group-hover:rotate-45 group-hover:border-cyan group-hover:text-cyan">
-                          <ArrowUpRight />
-                        </span>
-                      </a>
-                    </Tilt>
-                  </Reveal>
-                ))}
-              </ul>
-            </div>
+              <p
+                role="status"
+                aria-live="polite"
+                className={`min-h-[1.5em] text-[13.5px] ${status.kind === "sent" ? "text-emerald-500" : status.kind === "error" ? "text-rose-400" : "text-dim"}`}
+              >
+                {status.message}
+              </p>
+            </form>
+
+            <ul className="mt-2 grid gap-3 border-t border-line/10 pt-6 sm:grid-cols-3">
+              {LINKS.map((l) => (
+                <li key={l.label}>
+                  <a
+                    href={l.href}
+                    {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group flex items-center gap-3 rounded-xl border border-line/10 bg-bg/50 p-3 transition hover:-translate-y-0.5 hover:border-cyan/40"
+                  >
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg" style={{ background: `${l.color}1f`, color: l.color }}>
+                      {l.icon}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-mono text-[9.5px] uppercase tracking-[0.18em] text-dim">{l.label}</span>
+                      <span className="block truncate text-[13px] font-medium">{l.value}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
+        </Reveal>
+
+        {/* AI network globe */}
+        <Reveal from="right" className="h-[340px] md:h-[520px] xl:h-auto xl:min-h-[600px] xl:flex-1">
+          {use3D ? (
+            <SceneBoundary onError={() => setUse3D(false)}>
+              <AIGlobeCanvas running={inView} />
+            </SceneBoundary>
+          ) : (
+            <div className="grid h-full place-items-center" aria-hidden="true">
+              <div className="relative aspect-square h-[80%] rounded-full border border-cyan/30 bg-[radial-gradient(circle_at_35%_30%,rgb(var(--c-blue)/0.45),rgb(var(--c-bg))_65%)] shadow-[0_0_120px_-20px_rgb(var(--c-cyan)/0.6)]">
+                <span className="spin-slow absolute inset-[-12%] rounded-full border border-dashed border-violet/40" />
+              </div>
+            </div>
+          )}
         </Reveal>
       </div>
 
-      <footer className="mx-auto mt-16 max-w-7xl border-t border-line/10 px-4 py-10 md:px-8">
+      <footer className="mx-auto mt-24 max-w-7xl border-t border-line/10 px-4 py-10 md:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex items-center gap-2.5 font-display text-[16px] font-bold">
@@ -112,18 +201,23 @@ export default function Contact() {
             ))}
           </nav>
           <div className="flex gap-2">
-            <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="icon-btn" aria-label="GitHub profile">
-              <GitHubIcon />
-            </a>
-            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="icon-btn" aria-label="LinkedIn profile">
-              <LinkedInIcon />
-            </a>
-            <a href={`mailto:${PROFILE.email}`} className="icon-btn" aria-label={`Email ${PROFILE.email}`}>
-              <MailIcon />
-            </a>
+            {LINKS.map((l) => (
+              <a key={l.label} href={l.href} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="icon-btn" aria-label={l.label}>
+                {l.icon}
+              </a>
+            ))}
           </div>
         </div>
-        <p className="mt-8 text-[11.5px] text-dim">© 2026 {PROFILE.brand} • Built with Next.js, Three.js &amp; Tailwind</p>
+        <div className="mt-8 flex flex-col gap-2 text-[11px] leading-[1.6] text-dim md:flex-row md:justify-between">
+          <p>© 2026 {PROFILE.brand} • Built with Next.js, Three.js &amp; Tailwind</p>
+          <p>
+            3D model: &ldquo;
+            <a className="underline hover:text-fg" href="https://sketchfab.com/3d-models/gaming-desktop-pc-d1d8282c9916438091f11aeb28787b66" target="_blank" rel="noopener noreferrer">
+              Gaming Desktop PC
+            </a>
+            &rdquo; by Yolala1232, CC-BY-4.0 (screen modified) • Logos: Simple Icons (CC0) <ArrowUpRight className="inline" width={10} height={10} />
+          </p>
+        </div>
       </footer>
     </section>
   );
