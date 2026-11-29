@@ -67,13 +67,13 @@ function Globe() {
       {/* soft core + occluder so the back side reads as depth */}
       <mesh>
         <sphereGeometry args={[R * 0.985, 48, 48]} />
-        <meshBasicMaterial color="#0a0f2e" transparent opacity={0.6} />
+        <meshBasicMaterial color="#141416" transparent opacity={0.6} />
       </mesh>
       <sprite scale={[R * 2.8, R * 2.8, 1]}>
         <spriteMaterial map={getGlowTexture()} color={C.web} transparent opacity={0.35} depthWrite={false} blending={THREE.AdditiveBlending} />
       </sprite>
       <points geometry={dots}>
-        <pointsMaterial map={getGlowTexture()} color="#7dd3fc" size={0.085} transparent opacity={0.9} depthWrite={false} blending={THREE.AdditiveBlending} />
+        <pointsMaterial map={getGlowTexture()} color="#c3a3f5" size={0.085} transparent opacity={0.9} depthWrite={false} blending={THREE.AdditiveBlending} />
       </points>
       <mesh>
         <icosahedronGeometry args={[R * 1.002, 3]} />

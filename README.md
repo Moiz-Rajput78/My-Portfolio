@@ -34,7 +34,14 @@ public/models/workstation.glb   Compressed 3D desk (1.4 MB)
 public/images/                  Photo, logo, hero poster, project screenshot
 ```
 
-## The working PC (hero)
+## Design
+
+Dark grid canvas (#121213), Parkinsans + Geist Mono + Patrick Hand, pastel accents
+(lavender, pink, coral, orange, blue, green), lowercase headings and pill buttons.
+The hero is an editable **moiz** wordmark: annotation pills link to sections, and the
+tool dock (colour, type, spacing, weight, opacity) edits a selected letter — or all of them.
+
+## The working PC ("my desk" section)
 
 - **Monitor** runs "Moiz OS" (`components/three/MoizOS.ts`), drawn live onto the screen texture:
   boot screen, desktop, taskbar with real clock, and apps — AI Studio (live dashboard),

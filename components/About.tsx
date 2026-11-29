@@ -46,7 +46,7 @@ export default function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="relative py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <SectionHeading id="about-title" index="01" eyebrow="Introduction" title="Overview." />
+        <SectionHeading id="about-title" index="01" eyebrow="introduction" title="about me" />
 
         <div className="mt-8 grid gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:items-start">
           <Reveal from="left">

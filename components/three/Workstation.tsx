@@ -443,6 +443,7 @@ export default function WorkstationCanvas({ compact, isLight, running, zoomed, p
           maxAzimuthAngle={AZIMUTH + 0.4}
         />
         <CameraDirector target={zoomed ? target : null} controls={controls} />
+        <group position={[0, 1.15, 0]}>
         <Computer
           compact={compact}
           os={os}
@@ -463,6 +464,7 @@ export default function WorkstationCanvas({ compact, isLight, running, zoomed, p
             <HoloLabel text="CUSTOMER SUPPORT" color={C.support} pal={pal} position={[0, -0.8, 0]} />
           </Hologram>
           <DataStreams from={streamFrom} to={MONITOR} pal={pal} />
+        </group>
         </group>
       </Suspense>
     </Canvas>

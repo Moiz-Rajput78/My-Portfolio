@@ -6,6 +6,7 @@ import Loader from "@/components/Loader";
 import Nav from "@/components/Nav";
 import Projects from "@/components/Projects";
 import Tech from "@/components/Tech";
+import Workspace from "@/components/Workspace";
 
 /**
  * Server-rendered page: all content is in the initial HTML (good for SEO);
@@ -26,6 +27,7 @@ export default function Page() {
       <Nav />
       <main id="main" className="relative z-10 overflow-x-clip">
         <Hero />
+        <Workspace />
         <About />
         <Experience />
         <Tech />

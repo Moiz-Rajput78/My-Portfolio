@@ -11,10 +11,10 @@ import * as THREE from "three";
 /* ------------------------------------------------------------------ */
 
 export const C = {
-  ai: "#22d3ee",
-  web: "#3b82f6",
-  support: "#a855f7",
-  hub: "#60a5fa",
+  ai: "#6e8eef",
+  web: "#c3a3f5",
+  support: "#f28cb1",
+  hub: "#c3a3f5",
   green: "#34d399",
   amber: "#fbbf24",
   rose: "#fb7185",

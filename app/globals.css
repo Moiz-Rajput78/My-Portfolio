@@ -3,39 +3,44 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------ */
-/* Design tokens — dark "digital universe" by default, light on toggle */
+/* Design tokens — near-black canvas, pastel accents (design-tool look)  */
 /* ------------------------------------------------------------------ */
+/* Pastel palette: lavender #c3a3f5 · pink #f28cb1 · coral #e35f45 ·    */
+/* orange #f7922f · blue #6e8eef · green #5ec491                         */
 :root {
-  --c-bg: 5 8 22;
-  --c-bg-2: 12 14 38;
-  --c-surface: 21 16 48;
-  --c-fg: 232 238 252;
-  --c-muted: 152 164 196;
-  --c-dim: 100 112 146;
-  --c-line: 120 150 255;
-  --c-cyan: 34 211 238;
-  --c-blue: 59 130 246;
-  --c-violet: 168 85 247;
-  --glass-a: 0.5;
-  --line-a: 0.14;
-  --glow-a: 1;
+  --c-bg: 18 18 19;
+  --c-bg-2: 24 24 26;
+  --c-surface: 27 27 29;
+  --c-fg: 241 241 244;
+  --c-muted: 177 177 179;
+  --c-dim: 128 128 131;
+  --c-line: 255 255 255;
+  --c-cyan: 110 142 239;
+  --c-blue: 195 163 245;
+  --c-violet: 242 140 177;
+  --c-coral: 227 95 69;
+  --c-orange: 247 146 47;
+  --c-green: 94 196 145;
+  --glass-a: 0.92;
+  --line-a: 0.09;
+  --glow-a: 0.6;
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --c-bg: 241 245 253;
-  --c-bg-2: 229 236 251;
+  --c-bg: 245 244 241;
+  --c-bg-2: 236 235 231;
   --c-surface: 255 255 255;
-  --c-fg: 10 17 38;
-  --c-muted: 68 80 112;
-  --c-dim: 112 124 156;
-  --c-line: 40 70 160;
-  --c-cyan: 8 145 178;
-  --c-blue: 37 99 235;
-  --c-violet: 124 58 237;
-  --glass-a: 0.7;
-  --line-a: 0.13;
-  --glow-a: 0.45;
+  --c-fg: 22 22 24;
+  --c-muted: 74 74 78;
+  --c-dim: 120 120 124;
+  --c-line: 0 0 0;
+  --c-cyan: 64 98 214;
+  --c-blue: 130 88 214;
+  --c-violet: 214 72 128;
+  --glass-a: 0.95;
+  --line-a: 0.1;
+  --glow-a: 0.3;
   color-scheme: light;
 }
 
@@ -79,37 +84,36 @@ body {
   .glass {
     background: rgb(var(--c-surface) / var(--glass-a));
     border: 1px solid rgb(var(--c-line) / var(--line-a));
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
   }
 
   .hairline { border-color: rgb(var(--c-line) / var(--line-a)); }
 
   .text-grad {
-    background: linear-gradient(100deg, rgb(var(--c-cyan)), rgb(var(--c-blue)) 48%, rgb(var(--c-violet)));
+    background: linear-gradient(100deg, rgb(var(--c-blue)), rgb(var(--c-violet)) 35%, rgb(var(--c-orange)) 70%, rgb(var(--c-cyan)));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .eyebrow {
-    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-cyan;
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-dim;
   }
 
   .btn {
     @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[14px] font-semibold transition duration-300;
   }
   .btn-primary {
-    @apply btn text-white;
-    background: linear-gradient(110deg, rgb(var(--c-cyan)), rgb(var(--c-blue)) 50%, rgb(var(--c-violet)));
-    background-size: 180% 100%;
-    box-shadow: 0 10px 34px -10px rgb(var(--c-blue) / calc(0.8 * var(--glow-a)));
+    @apply btn font-mono text-[12.5px] font-semibold uppercase tracking-[0.12em];
+    background: rgb(var(--c-cyan));
+    color: #121213;
   }
-  .btn-primary:hover { background-position: 100% 0; transform: translateY(-2px); }
+  .btn-primary:hover { background: rgb(var(--c-violet)); transform: translateY(-2px); }
   .btn-ghost {
     @apply btn glass text-fg;
   }
-  .btn-ghost:hover { border-color: rgb(var(--c-cyan) / 0.5); transform: translateY(-2px); }
+  .btn-ghost:hover { border-color: rgb(var(--c-line) / 0.3); transform: translateY(-2px); }
 
   .chip {
     @apply inline-flex items-center rounded-full border px-2.5 py-1 font-mono text-[10.5px] text-muted;
@@ -120,7 +124,14 @@ body {
   .icon-btn {
     @apply glass grid h-10 w-10 place-items-center rounded-full text-fg transition duration-300;
   }
-  .icon-btn:hover { border-color: rgb(var(--c-cyan) / 0.55); color: rgb(var(--c-cyan)); transform: translateY(-2px); }
+  .icon-btn:hover { border-color: rgb(var(--c-line) / 0.3); color: rgb(var(--c-cyan)); transform: translateY(-2px); }
+  .pill {
+    @apply inline-flex items-center rounded-full border px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-fg transition duration-200;
+    border-color: rgb(var(--c-line) / 0.55);
+    background: rgb(var(--c-bg));
+  }
+  .pill:hover { background: rgb(var(--c-fg)); color: rgb(var(--c-bg)); }
+  .hand { font-family: "Patrick Hand", cursive; }
 }
 
 /* ------------------------------------------------------------------ */
@@ -131,10 +142,7 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background:
-    radial-gradient(60vw 50vh at 85% -10%, rgb(var(--c-violet) / calc(0.16 * var(--glow-a))), transparent 70%),
-    radial-gradient(50vw 50vh at -5% 30%, rgb(var(--c-blue) / calc(0.14 * var(--glow-a))), transparent 70%),
-    radial-gradient(40vw 40vh at 60% 110%, rgb(var(--c-cyan) / calc(0.1 * var(--glow-a))), transparent 70%);
+  background: radial-gradient(70vw 60vh at 50% 0%, rgb(var(--c-line) / 0.025), transparent 70%);
 }
 .grid-bg {
   position: fixed;
@@ -142,11 +150,9 @@ body {
   z-index: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgb(var(--c-line) / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--c-line) / 0.05) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 75%);
-  mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 75%);
+    linear-gradient(rgb(var(--c-line) / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--c-line) / 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
 }
 
 /* ------------------------------------------------------------------ */

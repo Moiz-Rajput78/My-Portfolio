@@ -24,12 +24,12 @@ export const PROFILE = {
 export const CONTACT_ENDPOINT = `https://formsubmit.co/ajax/${PROFILE.email}`;
 
 export const NAV_LINKS = [
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "education", label: "Education" },
-  { id: "skills", label: "Skills" },
-  { id: "work", label: "Work" },
-  { id: "contact", label: "Contact" },
+  { id: "workspace", label: "desk" },
+  { id: "about", label: "about" },
+  { id: "experience", label: "experience" },
+  { id: "skills", label: "skills" },
+  { id: "work", label: "work" },
+  { id: "contact", label: "contact" },
 ] as const;
 
 /* ------------------------------------------------------------------ */
@@ -43,25 +43,25 @@ export const SERVICES: { title: string; desc: string; icon: ServiceIcon; colors:
     title: "AI Automation",
     desc: "Automating business workflows so repetitive work runs on its own.",
     icon: "ai",
-    colors: ["#22d3ee", "#3b82f6"],
+    colors: ["#6e8eef", "#c3a3f5"],
   },
   {
     title: "AI Agents & Integrations",
     desc: "LLM agents, RAG assistants and AI features inside real products.",
     icon: "agent",
-    colors: ["#a855f7", "#22d3ee"],
+    colors: ["#f28cb1", "#6e8eef"],
   },
   {
     title: "Full-Stack Web Development",
     desc: "Frontend and backend apps with Next.js, TypeScript, Flask and Express.",
     icon: "web",
-    colors: ["#3b82f6", "#a855f7"],
+    colors: ["#c3a3f5", "#f28cb1"],
   },
   {
     title: "Customer & Technical Support",
     desc: "Clear communication, issue resolution and support workflows.",
     icon: "support",
-    colors: ["#d946ef", "#3b82f6"],
+    colors: ["#f7922f", "#c3a3f5"],
   },
 ];
 
@@ -85,7 +85,7 @@ export const TIMELINE: TimelineEntry[] = [
     title: "AI Automation, Web Development & Customer Support",
     place: "Software House",
     date: "Present",
-    color: "#22d3ee",
+    color: "#6e8eef",
     current: true,
     points: [
       "Building AI automations for business workflows and integrating AI models and agents into applications.",
@@ -99,7 +99,7 @@ export const TIMELINE: TimelineEntry[] = [
     title: "Bachelor of Science in Computer Science",
     place: "CAS University • UoG • Currently Studying",
     date: "2026 — Present",
-    color: "#a855f7",
+    color: "#f28cb1",
     current: true,
     points: ["Focused on AI, full-stack development and computer vision."],
   },
@@ -108,7 +108,7 @@ export const TIMELINE: TimelineEntry[] = [
     title: "Intermediate • Pre-Engineering",
     place: "KIPS College",
     date: "2021 — 2023",
-    color: "#3b82f6",
+    color: "#c3a3f5",
     points: ["Pre-engineering foundation with mathematics and physics."],
   },
   {
@@ -116,7 +116,7 @@ export const TIMELINE: TimelineEntry[] = [
     title: "Matriculation • Computer Science",
     place: "ASF Public School",
     date: "2019 — 2021",
-    color: "#6366f1",
+    color: "#e35f45",
     points: ["Early focus on programming and CS fundamentals."],
   },
 ];
@@ -204,7 +204,7 @@ export const PROJECTS: Project[] = [
     tech: ["Next.js", "TypeScript", "Node.js", "Express.js", "Prisma", "SQLite", "AI"],
     filter: ["AI", "Full-Stack"],
     visual: "agent",
-    accent: ["#22d3ee", "#3b82f6"],
+    accent: ["#6e8eef", "#c3a3f5"],
     image: "/images/projects/ai-task-bot.webp",
   },
   {
@@ -221,7 +221,7 @@ export const PROJECTS: Project[] = [
     tech: ["Python", "Streamlit", "RAG", "ChromaDB", "BM25", "Embeddings", "Ollama Cloud"],
     filter: ["AI"],
     visual: "rag",
-    accent: ["#a855f7", "#6366f1"],
+    accent: ["#f28cb1", "#e35f45"],
   },
   {
     id: "meeting-intelligence",
@@ -237,7 +237,7 @@ export const PROJECTS: Project[] = [
     tech: ["React", "TypeScript", "Tailwind CSS", "FastAPI", "Python", "Cloudflare AI", "Deepgram", "Ollama Cloud"],
     filter: ["AI", "Full-Stack"],
     visual: "meeting",
-    accent: ["#38bdf8", "#a855f7"],
+    accent: ["#5ec491", "#f28cb1"],
   },
   {
     id: "fruit-detection",
@@ -253,7 +253,7 @@ export const PROJECTS: Project[] = [
     tech: ["Python", "PyTorch", "Faster R-CNN", "ResNet-50 FPN", "OpenCV"],
     filter: ["CV"],
     visual: "vision",
-    accent: ["#f472b6", "#a855f7"],
+    accent: ["#f28cb1", "#f28cb1"],
   },
   {
     id: "ai-data-analyst",
@@ -269,7 +269,7 @@ export const PROJECTS: Project[] = [
     tech: ["Python", "Pandas", "Qwen", "Hugging Face", "Agentic AI", "Data Analytics"],
     filter: ["AI"],
     visual: "analytics",
-    accent: ["#2dd4bf", "#22d3ee"],
+    accent: ["#5ec491", "#6e8eef"],
   },
   {
     id: "expense-tracker",
@@ -284,7 +284,7 @@ export const PROJECTS: Project[] = [
     tech: ["Python", "Flask", "SQLite", "Tailwind"],
     filter: ["Full-Stack"],
     visual: "expense",
-    accent: ["#3b82f6", "#22d3ee"],
+    accent: ["#c3a3f5", "#6e8eef"],
   },
   {
     id: "todo-app",
@@ -300,7 +300,7 @@ export const PROJECTS: Project[] = [
     tech: ["Python", "Flask", "SQLite"],
     filter: ["Full-Stack"],
     visual: "todo",
-    accent: ["#6366f1", "#3b82f6"],
+    accent: ["#e35f45", "#c3a3f5"],
   },
   {
     id: "auth-system",
@@ -315,7 +315,7 @@ export const PROJECTS: Project[] = [
     tech: ["Python", "Flask", "SQLite"],
     filter: ["Full-Stack"],
     visual: "auth",
-    accent: ["#a855f7", "#22d3ee"],
+    accent: ["#f28cb1", "#6e8eef"],
   },
 ];
 
@@ -337,7 +337,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     key: "programming",
     title: "Programming",
-    color: "#22d3ee",
+    color: "#6e8eef",
     items: [
       { code: "PY", name: "Python", sub: "Programming Language" },
       { code: "JS", name: "JavaScript", sub: "Programming" },
@@ -347,7 +347,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     key: "frontend",
     title: "Frontend",
-    color: "#38bdf8",
+    color: "#5ec491",
     items: [
       { code: "HT", name: "HTML", sub: "Web Structure" },
       { code: "CS", name: "CSS", sub: "Web Styling" },
@@ -357,7 +357,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     key: "backend",
     title: "Backend",
-    color: "#3b82f6",
+    color: "#c3a3f5",
     items: [
       { code: "FL", name: "Flask", sub: "Web Framework" },
       { code: "EX", name: "Express.js", sub: "Backend" },
@@ -366,7 +366,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     key: "data",
     title: "Database & Tools",
-    color: "#6366f1",
+    color: "#e35f45",
     items: [
       { code: "DB", name: "SQLite", sub: "Database" },
       { code: "PR", name: "Prisma", sub: "ORM" },
@@ -377,7 +377,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     key: "ai",
     title: "AI & Automation",
-    color: "#a855f7",
+    color: "#f28cb1",
     items: [
       { code: "AI", name: "AI Integration", sub: "LLMs & RAG" },
       { code: "AP", name: "AI Applications", sub: "AI-powered products" },
@@ -389,7 +389,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     key: "support",
     title: "Customer Support",
-    color: "#d946ef",
+    color: "#f7922f",
     items: [
       { code: "CC", name: "Customer Communication", sub: "Clear & responsive" },
       { code: "TP", name: "Technical Support", sub: "Hands-on help" },

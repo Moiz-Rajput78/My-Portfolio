@@ -16,19 +16,19 @@ type Region = { x: number; y: number; w: number; h: number; action: () => void }
 const W = 1600;
 const H = 900;
 const TASKBAR = 64;
-const FONT = "Inter, 'Segoe UI', system-ui, sans-serif";
-const MONO = "'JetBrains Mono', Consolas, monospace";
+const FONT = "Parkinsans, 'Segoe UI', system-ui, sans-serif";
+const MONO = "'Geist Mono', Consolas, monospace";
 const COL = {
-  bg: "#050816",
-  panel: "#0c1333",
-  panel2: "#0a0f2a",
-  line: "#1e2a5a",
+  bg: "#121213",
+  panel: "#1b1b1d",
+  panel2: "#161618",
+  line: "#2e2e32",
   text: "#e2e8f0",
   muted: "#94a3b8",
   dim: "#64748b",
-  cyan: "#22d3ee",
-  blue: "#3b82f6",
-  violet: "#a855f7",
+  cyan: "#6e8eef",
+  blue: "#c3a3f5",
+  violet: "#f28cb1",
   green: "#34d399",
   amber: "#fbbf24",
   rose: "#fb7185",
@@ -402,8 +402,8 @@ export class MoizOS {
     const ctx = this.ctx;
     // wallpaper
     const g = ctx.createRadialGradient(W * 0.75, H * 0.1, 50, W * 0.6, H * 0.5, W);
-    g.addColorStop(0, "#2a1458");
-    g.addColorStop(0.45, "#0b1030");
+    g.addColorStop(0, "#26222e");
+    g.addColorStop(0.45, "#161618");
     g.addColorStop(1, COL.bg);
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
@@ -461,7 +461,7 @@ export class MoizOS {
   private drawTaskbar(now: number) {
     const ctx = this.ctx;
     const y = H - TASKBAR;
-    ctx.fillStyle = "rgba(8,12,34,0.92)";
+    ctx.fillStyle = "rgba(20,20,22,0.94)";
     ctx.fillRect(0, y, W, TASKBAR);
     ctx.fillStyle = COL.line;
     ctx.fillRect(0, y, W, 2);
@@ -519,7 +519,7 @@ export class MoizOS {
     ctx.shadowColor = "rgba(0,0,0,0.6)";
     ctx.shadowBlur = 40;
     roundRect(ctx, x, y, w, h, 18);
-    ctx.fillStyle = "rgba(10,14,38,0.97)";
+    ctx.fillStyle = "rgba(22,22,24,0.97)";
     ctx.fill();
     ctx.restore();
     roundRect(ctx, x, y, w, h, 18);
@@ -527,7 +527,7 @@ export class MoizOS {
     ctx.lineWidth = 2;
     ctx.stroke();
     // title bar
-    ctx.fillStyle = "#0e1538";
+    ctx.fillStyle = "#1f1f22";
     roundRect(ctx, x, y, w, 52, 18);
     ctx.fill();
     ctx.fillRect(x, y + 34, w, 18);
@@ -638,7 +638,7 @@ export class MoizOS {
       ctx.textAlign = "left";
       if (i < 3) {
         const ax = nx + nw + 4;
-        ctx.strokeStyle = "#3b82f680";
+        ctx.strokeStyle = "#c3a3f580";
         ctx.setLineDash([8, 6]);
         ctx.lineWidth = 3;
         ctx.beginPath();

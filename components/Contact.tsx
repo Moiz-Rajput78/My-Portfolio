@@ -14,9 +14,9 @@ const StarsCanvas = dynamic(() => import("./three/Stars"), { ssr: false });
 type Status = { kind: "idle" | "sending" | "sent" | "error"; message?: string };
 
 const LINKS: { label: string; value: string; href: string; icon: ReactNode; color: string; external: boolean }[] = [
-  { label: "Email", value: PROFILE.email, href: `mailto:${PROFILE.email}`, icon: <MailIcon />, color: "#22d3ee", external: false },
-  { label: "GitHub", value: "Moiz-Rajput78", href: PROFILE.github, icon: <GitHubIcon />, color: "#3b82f6", external: true },
-  { label: "LinkedIn", value: "moiz-rajput", href: PROFILE.linkedin, icon: <LinkedInIcon />, color: "#a855f7", external: true },
+  { label: "Email", value: PROFILE.email, href: `mailto:${PROFILE.email}`, icon: <MailIcon />, color: "#6e8eef", external: false },
+  { label: "GitHub", value: "Moiz-Rajput78", href: PROFILE.github, icon: <GitHubIcon />, color: "#c3a3f5", external: true },
+  { label: "LinkedIn", value: "moiz-rajput", href: PROFILE.linkedin, icon: <LinkedInIcon />, color: "#f28cb1", external: true },
 ];
 
 const inputCls =
@@ -89,7 +89,7 @@ export default function Contact() {
     <section ref={sectionRef} id="contact" aria-labelledby="contact-title" className="relative z-0 overflow-hidden pt-24 md:pt-32">
       {use3D && (
         <div className="absolute inset-0 -z-10">
-          <StarsCanvas running={inView} color={isLight ? "#6d28d9" : "#c4b5fd"} />
+          <StarsCanvas running={inView} color={isLight ? "#8e6bd1" : "#c3a3f5"} />
         </div>
       )}
 
@@ -99,7 +99,7 @@ export default function Contact() {
           <div className="glass rounded-3xl p-6 sm:p-8">
             <p className="eyebrow">Get in touch</p>
             <h2 id="contact-title" className="mt-2 font-display text-[40px] font-bold leading-none tracking-[-0.03em] sm:text-[56px]">
-              Contact<span className="text-grad">.</span>
+              contact<span className="text-violet">.</span>
             </h2>
             <p className="mt-3 text-[14.5px] leading-[1.7] text-muted">
               Have a project in mind? Let&apos;s build something great together — AI automations, full-stack web apps or support

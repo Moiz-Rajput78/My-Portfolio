@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { NAV_LINKS, PROFILE } from "./data";
-import { MoonIcon, SunIcon } from "./ui/Icons";
+import { GitHubIcon, LinkedInIcon, MailIcon, MoonIcon, SunIcon } from "./ui/Icons";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -85,12 +85,21 @@ export default function Nav() {
         className={`transition-all duration-500 ${scrolled || open ? "glass border-x-0 border-t-0" : "border-b border-transparent"}`}
       >
         <nav aria-label="Primary" className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-4 md:px-8">
-          <a href="#top" className="flex items-center gap-3" aria-label={`${PROFILE.name} — home`}>
-            <Image src={PROFILE.logo} alt="" width={36} height={36} className="h-9 w-9 rounded-[10px] object-cover ring-1 ring-line/20" priority />
-            <span className="font-display text-[17px] font-bold tracking-tight">
-              &lt;Moiz<span className="text-cyan">/</span>&gt;
+          <div className="flex items-center gap-6">
+            <a href="#top" className="flex items-center gap-2.5" aria-label={`${PROFILE.name} — home`}>
+              <Image src={PROFILE.logo} alt="" width={30} height={30} className="h-[30px] w-[30px] rounded-[8px] object-cover" priority />
+              <span className="font-display text-[26px] font-bold leading-none tracking-[-0.03em]">
+                <span className="text-blue">m</span>
+                <span className="text-violet">o</span>
+                <span className="text-coral">i</span>
+                <span className="text-orange">z</span>
+              </span>
+            </a>
+            <span className="hidden font-mono text-[11px] uppercase text-dim xl:inline">
+              builds <span className="text-fg">8</span>
+              <span className="ml-3">mAP@50</span> <span className="text-fg">95.32%</span>
             </span>
-          </a>
+          </div>
 
           <ul className="hidden items-center gap-1 lg:flex">
             {NAV_LINKS.map((l) => (
@@ -98,21 +107,28 @@ export default function Nav() {
                 <a
                   href={`#${l.id}`}
                   aria-current={active === l.id ? "true" : undefined}
-                  className={`relative rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors ${
-                    active === l.id ? "text-fg" : "text-muted hover:text-fg"
+                  className={`relative px-3 py-2 text-[15.5px] font-medium lowercase transition-colors ${
+                    active === l.id ? "text-fg" : "text-fg/70 hover:text-fg"
                   }`}
                 >
-                  {active === l.id && <span className="absolute inset-0 -z-10 rounded-full bg-line/10 ring-1 ring-line/20" />}
                   {l.label}
+                  {active === l.id && <span className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-cyan" />}
                 </a>
               </li>
             ))}
           </ul>
 
           <div className="flex items-center gap-2.5">
-            <span className="hidden items-center gap-2 rounded-full border border-cyan/30 bg-cyan/10 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-widest text-cyan sm:inline-flex">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan" /> Available 2026
-            </span>
+            <span className="mr-1 hidden h-5 w-px bg-line/20 lg:block" />
+            <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hidden p-1.5 text-fg/80 transition hover:text-fg sm:block">
+              <GitHubIcon />
+            </a>
+            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hidden p-1.5 text-fg/80 transition hover:text-fg sm:block">
+              <LinkedInIcon />
+            </a>
+            <a href={`mailto:${PROFILE.email}`} aria-label="Email" className="hidden p-1.5 text-fg/80 transition hover:text-fg sm:block">
+              <MailIcon />
+            </a>
             <button onClick={toggleTheme} className="icon-btn" aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}>
               {isLight ? <MoonIcon /> : <SunIcon />}
             </button>
@@ -132,7 +148,7 @@ export default function Nav() {
           </div>
         </nav>
         <div className="h-px w-full overflow-hidden">
-          <div ref={barRef} className="h-full origin-left bg-gradient-to-r from-cyan via-blue to-violet" style={{ transform: "scaleX(0)" }} />
+          <div ref={barRef} className="h-full origin-left bg-gradient-to-r from-blue via-violet to-orange" style={{ transform: "scaleX(0)" }} />
         </div>
       </div>
 
@@ -149,9 +165,9 @@ export default function Nav() {
                 href={`#${l.id}`}
                 onClick={() => setOpen(false)}
                 tabIndex={open ? 0 : -1}
-                className="flex items-baseline gap-4 border-b border-line/10 py-4 font-display text-[28px] font-semibold"
+                className="flex items-baseline gap-4 border-b border-line/10 py-4 font-display text-[30px] font-bold lowercase"
               >
-                <span className="font-mono text-[11px] text-cyan">0{i + 1}</span>
+                <span className="font-mono text-[11px] text-dim">0{i + 1}</span>
                 {l.label}
               </a>
             </li>

@@ -24,8 +24,8 @@ export default function Projects() {
         <SectionHeading
           id="work-title"
           index="04"
-          eyebrow="My work"
-          title="Projects."
+          eyebrow="selected work 2026"
+          title="work"
           intro="These projects showcase my skills through real-world examples. Each one has a short description, its tech stack and a link to the live demo or code — AI agents, RAG assistants, meeting intelligence, computer vision and full-stack web apps."
         />
 

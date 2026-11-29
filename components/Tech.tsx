@@ -71,9 +71,8 @@ export default function Tech() {
         <SectionHeading
           id="skills-title"
           index="03"
-          eyebrow="My skills"
-          title="Tech"
-          accent="Stack."
+          eyebrow="my skills"
+          title="tech stack"
           intro="Languages, frameworks and tools from my skill set and the projects I've shipped. Drag a ball to spin it."
         />
 
