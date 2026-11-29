@@ -1,42 +1,47 @@
-# Moiz Portfolio Final — 2026 | Pinned Scroll + Picture + Exact Links
+# Abdul Moiz — 3D Developer Portfolio (2026)
 
-This is your exact deployed portfolio merged with new animation.
-
-## Exact Links Used (from your index.html)
-- Email: moiz29943@email.com
-- GitHub: https://github.com/Moiz-Rajput78
-- LinkedIn: https://www.linkedin.com/in/moiz-rajput-4a84a0429/
-- Profile: public/images/Pic.png (replace with your real photo)
-
-## Projects Exact URLs
-- AI Task Bot: https://rexy-ai-agent.vercel.app/
-- DocMind: https://rexy-docmind.streamlit.app/
-- Meeting Intelligence: https://euroshub-ai-meeting.vercel.app/
-- Fruit Detection: https://github.com/Moiz-Rajput78/fruit-detection-fasterrcnn
-- AI Data Analyst: https://github.com/Moiz-Rajput78/AI-Data-Analyst
-- Expense Tracker: https://github.com/Moiz-Rajput78/Expense-tracker
-- Todo: https://github.com/Moiz-Rajput78/ToDo-Application.
-- Auth: https://github.com/Moiz-Rajput78/flask-auth-lite
-
-## How to Add Your Real Picture
-1. Replace public/images/Pic.png with your actual photo (keep same name)
-2. Recommended: 600x600px, square, face centered
-3. The portfolio will auto-load it with lime ring + floating PY/AI badges
-
-## Animation
-- Projects section is pinned: scroll vertically to move projects horizontally
-- Height: filtered.length * 100vh (400vh total)
-- Progress bar + counter shows scroll progress
-- After last project, page continues to Skills
+"The digital universe of an AI & full-stack developer". Next.js 14 (App Router) + React Three Fiber + Tailwind.
 
 ## Run
-npm install
-npm run dev
-→ http://localhost:3000
 
-## Deploy to Vercel
-vercel --prod
-or push to GitHub connected to moizrajput.vercel.app
+```bash
+npm install        # install dependencies
+npm run dev        # dev server → http://localhost:3000
+npm run lint       # ESLint (next/core-web-vitals)
+npm run typecheck  # TypeScript
+npm run build      # production build
+npm start          # serve the production build
+```
 
-## Year Updated
-All to 2026: header SELECTED WORK 2026, cards year 2026, footer © 2026 Moiz Rajput
+Deploy: push to the GitHub repo connected to Vercel, or `vercel --prod`.
+
+## Structure
+
+```
+app/
+  layout.tsx          SEO metadata, JSON-LD, theme boot script, fonts
+  page.tsx            Server-rendered page composing all sections
+  globals.css         Design tokens (dark/light), glass, tilt, reveal, loader, reduced-motion
+components/
+  data.ts             ALL content: profile, links, projects, skills, education, areas
+  Loader.tsx          Intro animation (first visit per session)
+  Nav.tsx             Header, active section, scroll progress, theme toggle, mobile menu
+  Hero.tsx            Hero copy + 3D/fallback switching, lazy-loads the scene
+  HeroFallback.tsx    Lightweight SVG version (phones, reduced motion, no WebGL)
+  three/HeroScene.tsx React Three Fiber scene (AI / Web / Support clusters)
+  About.tsx  Skills.tsx  Projects.tsx  ProjectVisual.tsx  Experience.tsx  Education.tsx  Contact.tsx
+  ui/                 Reveal, Tilt, SectionHeading, Icons
+public/images/        Pic.png (profile photo), mr-logo.png
+```
+
+## Editing content
+
+Edit `components/data.ts` only — every section reads from it.
+Note: the Todo repo URL ends with a `.` on purpose (`ToDo-Application.` is the real repo name).
+
+## Performance / accessibility
+
+- WebGL only loads on screens ≥ 768px with WebGL support, and not when reduced motion, data-saver or very low-end hardware is detected; otherwise the SVG fallback is shown.
+- The render loop pauses when the hero is off-screen; DPR is capped at 1.75.
+- All content is server-rendered (SEO); scroll reveals only hide content when JS runs.
+- Reduced motion disables tilt, reveals, the loader and animations.
