@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { HERO_WORDS, PROFILE } from "./data";
+import RoomStage from "./RoomStage";
 import { ArrowUpRight, GitHubIcon, LinkedInIcon, MailIcon } from "./ui/Icons";
 
 /** Cycles through HERO_WORDS; stays on the first word when the user prefers reduced motion. */
@@ -15,7 +16,7 @@ function RotatingWord() {
   }, []);
 
   return (
-    <span key={i} className="word-in serif inline-block text-cyan">
+    <span key={i} className="word-in serif inline-block text-cyan leading-[0.8]">
       {HERO_WORDS[i]}
     </span>
   );
@@ -31,7 +32,7 @@ export default function Hero() {
 
         <h1
           id="hero-title"
-          className="mt-6 font-display text-[clamp(52px,12.5vw,190px)] font-bold leading-[0.88] tracking-[-0.055em]"
+          className="mt-6 font-display text-[clamp(52px,12.5vw,190px)] font-bold leading-[0.88] tracking-[-0.045em]"
         >
           <span className="sr-only">Abdul Moiz — {PROFILE.title}. </span>
           <span className="line-mask" aria-hidden="true">
@@ -74,6 +75,10 @@ export default function Hero() {
               <MailIcon />
             </a>
           </div>
+        </div>
+
+        <div className="mt-14 md:mt-20">
+          <RoomStage />
         </div>
       </div>
     </section>
