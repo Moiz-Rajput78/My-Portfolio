@@ -40,17 +40,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#121213",
+  themeColor: "#0e0f0c",
   width: "device-width",
   initialScale: 1,
 };
 
 /**
- * Runs before paint: applies the saved theme (key kept from the original site),
- * marks JS as available (enables scroll reveals) and skips the intro loader
- * after the first visit in a session.
+ * Runs before paint: applies the saved theme (key kept from the original site)
+ * and marks JS as available (enables scroll reveals).
  */
-const bootScript = `(function(){try{var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('moiz-theme');if(t==='light'){d.setAttribute('data-theme','light');}if(sessionStorage.getItem('moiz-loaded')){d.classList.add('no-loader');}}catch(e){}})();`;
+const bootScript = `(function(){try{var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('moiz-theme');if(t==='light'){d.setAttribute('data-theme','light');}}catch(e){}})();`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -74,7 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@300..800&family=Geist+Mono:wght@400;500;600&family=Patrick+Hand&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap"
           rel="stylesheet"
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />

@@ -1,130 +1,104 @@
 import Image from "next/image";
-import { ABOUT_HIGHLIGHTS, HERO_STATS, PROFILE, SERVICES, type ServiceIcon } from "./data";
+import { PROFILE, SERVICES, SKILL_GROUPS } from "./data";
 import Reveal from "./ui/Reveal";
-import SectionHeading from "./ui/SectionHeading";
-import Tilt from "./ui/Tilt";
 
-function ServiceGlyph({ icon, color }: { icon: ServiceIcon; color: string }) {
-  const common = { width: 56, height: 56, viewBox: "0 0 64 64", fill: "none", stroke: color, strokeWidth: 2.4, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
-  if (icon === "ai")
-    return (
-      <svg {...common}>
-        <rect x="6" y="24" width="14" height="14" rx="4" />
-        <rect x="44" y="10" width="14" height="14" rx="4" />
-        <rect x="44" y="40" width="14" height="14" rx="4" />
-        <path d="M20 31h10m0 0V17h14M30 31v16h14" strokeDasharray="3 4" />
-        <circle cx="30" cy="31" r="4" fill={color} />
-      </svg>
-    );
-  if (icon === "agent")
-    return (
-      <svg {...common}>
-        <path d="M32 8a14 14 0 0 1 14 14v4a14 14 0 0 1-28 0v-4A14 14 0 0 1 32 8Z" />
-        <circle cx="26" cy="24" r="2.5" fill={color} />
-        <circle cx="38" cy="24" r="2.5" fill={color} />
-        <path d="M18 54c2-8 8-12 14-12s12 4 14 12M32 4v4M10 22H6M58 22h-4" />
-      </svg>
-    );
-  if (icon === "web")
-    return (
-      <svg {...common}>
-        <rect x="6" y="10" width="52" height="40" rx="6" />
-        <path d="M6 20h52M24 30l-6 6 6 6M40 30l6 6-6 6M34 28l-4 16" />
-        <path d="M24 56h16" />
-      </svg>
-    );
-  return (
-    <svg {...common}>
-      <path d="M10 12h30a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H24l-10 8v-8h-4a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6Z" />
-      <path d="M50 24h4a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-2v8l-10-8H32" />
-      <path d="M16 25h18" />
-    </svg>
-  );
-}
+const STATS = [
+  { value: "8+", label: "Projects shipped", tone: "bg-cyan text-on" },
+  { value: "95.3%", label: "mAP@50 · vision model", tone: "bg-violet text-on" },
+  { value: "BSCS", label: "CS · CAS University", tone: "bg-blue text-on" },
+  { value: "∞", label: "Bugs squashed", tone: "bg-surface text-fg border border-line/15" },
+] as const;
+
+const SKILLS = SKILL_GROUPS.flatMap((g) => g.items.map((i) => i.name));
 
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <SectionHeading id="about-title" index="01" eyebrow="introduction" title="about me" />
+    <section id="about" aria-labelledby="about-title" className="relative px-4 py-24 md:px-8 md:py-32">
+      <div className="mx-auto max-w-7xl">
+        <Reveal>
+          <p className="eyebrow">01 — About</p>
+          <h2 id="about-title" className="mt-4 font-display text-[44px] font-bold leading-[0.95] tracking-[-0.045em] sm:text-[64px] md:text-[88px]">
+            Nice to meet you<span className="serif text-cyan">, truly.</span>
+          </h2>
+        </Reveal>
 
-        <div className="mt-8 grid gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:items-start">
+        <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-20">
           <Reveal from="left">
-            <p className="text-[16.5px] leading-[1.9] text-muted">
-              I&apos;m <strong className="font-semibold text-fg">Abdul Moiz</strong> — an AI Automation &amp; Full-Stack developer based
-              in Pakistan. I love turning ideas into clean, usable products. From Flask apps and Next.js dashboards to RAG assistants,
-              AI agents and vision models, I focus on practical tools that people actually use.
-            </p>
-            <p className="mt-4 text-[16.5px] leading-[1.9] text-muted">
-              I currently work at a software house, where my work spans <span className="text-fg">AI automations</span>,{" "}
-              <span className="text-fg">web development</span> and <span className="text-fg">customer support</span> — so I see
-              problems from both sides: building the system, and helping the people who use it.
-            </p>
-            <p className="mt-4 text-[16.5px] leading-[1.9] text-muted">
-              My approach is simple: clean code, clear UI, and shipping fast. I work across backend, frontend and AI — Python,
-              TypeScript, Prisma, Tailwind, PyTorch and LLMs — to build modern apps that feel fast and thoughtful.
-            </p>
-            <dl className="mt-8 flex gap-10">
-              {HERO_STATS.map((s) => (
-                <div key={s.label}>
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd className="font-display text-[30px] font-bold leading-none text-grad">{s.value}</dd>
-                  <dd className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-dim" aria-hidden="true">
-                    {s.label}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <ul className="mt-7 flex flex-wrap gap-2" aria-label="Strengths">
-              {ABOUT_HIGHLIGHTS.map((h) => (
-                <li key={h.k} className="chip px-3 py-1.5 text-[11.5px]" title={h.d}>
-                  <span className="mr-1.5 text-cyan">◆</span>
-                  {h.t}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <Reveal from="right" className="mx-auto w-full max-w-[340px]">
-            <Tilt max={10} className="rounded-[24px] bg-gradient-to-br from-cyan via-blue to-violet p-[1.5px] shadow-[0_30px_80px_-30px_rgb(var(--c-violet)/0.7)]">
-              <div className="relative overflow-hidden rounded-[23px] bg-bg">
+            <div className="relative mx-auto w-full max-w-[380px]">
+              <div className="wiggle absolute -right-3 -top-4 z-10 rounded-full bg-cyan px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-on">
+                Hi there ✦
+              </div>
+              <div className="overflow-hidden rounded-[2rem] border border-line/15 bg-surface">
                 <Image
                   src={PROFILE.photo}
-                  alt="Portrait of Abdul Moiz"
+                  alt={`${PROFILE.name} portrait`}
                   width={730}
                   height={812}
-                  sizes="340px"
-                  className="aspect-[4/4.4] w-full object-cover object-top"
+                  sizes="(max-width: 1024px) 380px, 380px"
+                  className="h-auto w-full object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-5 pt-16">
-                  <div className="font-display text-[20px] font-bold text-white">{PROFILE.name}</div>
-                  <div className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-cyan">{PROFILE.title}</div>
-                </div>
-                <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" /> {PROFILE.location}
-                </span>
               </div>
-            </Tilt>
+            </div>
           </Reveal>
+
+          <div>
+            <Reveal>
+              <p className="text-[19px] leading-[1.65] text-fg/90 md:text-[24px] md:leading-[1.5]">
+                I&apos;m <span className="text-fg">{PROFILE.name}</span> — a {PROFILE.title.toLowerCase()} from {PROFILE.location}. I turn messy,
+                repetitive business processes into AI-powered flows, and I build the web apps around them. Right now I&apos;m a full-stack &amp; AI automation intern at{" "}
+                <span className="text-cyan">Euroshub</span> while studying Computer Science.
+              </p>
+              <p className="mt-5 max-w-2xl text-[15.5px] leading-[1.75] text-muted">
+                I like problems that sit between &ldquo;a model can do this&rdquo; and &ldquo;a person can actually use this&rdquo;: RAG assistants,
+                agents that take real actions, meeting intelligence and computer vision. Clean code, clear communication, things that ship.
+              </p>
+              <a href="#contact" className="btn-ghost mt-7 h-11 px-6 text-[14px]">
+                Let&apos;s have a chat
+              </a>
+            </Reveal>
+
+            <ul className="mt-12 grid grid-cols-2 gap-3 md:gap-4">
+              {STATS.map((s, i) => (
+                <Reveal as="li" key={s.label} from="zoom" delay={i * 90}>
+                  <div className={`h-full rounded-3xl p-5 md:p-7 ${s.tone}`}>
+                    <div className="font-display text-[40px] font-bold leading-none tracking-[-0.04em] md:text-[60px]">{s.value}</div>
+                    <div className="mt-2 text-[12.5px] font-medium opacity-80 md:text-[14px]">{s.label}</div>
+                  </div>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        {/* Service cards (gradient border + strong tilt, like the reference) */}
-        <ul className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* What I do */}
+        <Reveal className="mt-24">
+          <p className="eyebrow">What I do</p>
+        </Reveal>
+        <ul className="mt-6 border-t border-line/15">
           {SERVICES.map((s, i) => (
-            <Reveal as="li" key={s.title} from="left" delay={i * 140}>
-              <Tilt max={16} className="h-full rounded-[22px] p-[1.5px] shadow-[0_35px_120px_-15px_rgb(33_30_53/0.6)]">
-                <div className="absolute inset-0 rounded-[22px]" style={{ background: `linear-gradient(135deg, ${s.colors[0]}, ${s.colors[1]})` }} aria-hidden="true" />
-                <div className="relative flex h-full min-h-[250px] flex-col items-center justify-evenly gap-4 rounded-[21px] bg-surface px-6 py-8 text-center">
-                  <span className="depth grid h-20 w-20 place-items-center rounded-2xl" style={{ background: `${s.colors[0]}14`, boxShadow: `0 0 40px -12px ${s.colors[0]}` }}>
-                    <ServiceGlyph icon={s.icon} color={s.colors[0]} />
-                  </span>
-                  <h3 className="depth-sm font-display text-[19px] font-bold leading-tight text-fg">{s.title}</h3>
-                  <p className="text-[13px] leading-[1.6] text-muted">{s.desc}</p>
-                </div>
-              </Tilt>
+            <Reveal as="li" key={s.title} delay={i * 60}>
+              <div className="group grid gap-2 border-b border-line/15 py-6 transition-colors hover:bg-line/[0.03] md:grid-cols-[80px_1fr_1.2fr] md:items-baseline md:gap-8 md:px-4 md:py-8">
+                <span className="font-mono text-[12px] text-dim">0{i + 1}</span>
+                <h3 className="font-display text-[26px] font-semibold leading-tight tracking-[-0.03em] transition-transform duration-300 group-hover:translate-x-2 md:text-[36px]">
+                  {s.title}
+                </h3>
+                <p className="text-[15px] leading-[1.7] text-muted">{s.desc}</p>
+              </div>
             </Reveal>
           ))}
         </ul>
+
+        {/* Skills */}
+        <Reveal className="mt-20">
+          <p className="eyebrow">Skills</p>
+          <ul className="mt-6 flex flex-wrap gap-2.5" aria-label="Skills">
+            {SKILLS.map((name) => (
+              <li key={name} className="rounded-full border border-line/20 px-4 py-2 text-[14px] font-medium transition hover:border-transparent hover:bg-cyan hover:text-on">
+                {name}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

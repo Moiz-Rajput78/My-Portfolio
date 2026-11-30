@@ -14,7 +14,7 @@ export const PROFILE = {
   location: "Pakistan",
   email: "moiz29943@gmail.com",
   github: "https://github.com/Moiz-Rajput78",
-  linkedin: "https://www.linkedin.com/in/moiz-rajput-4a84a0429/",
+  linkedin: "https://www.linkedin.com/in/moiz-rajput7/",
   photo: "/images/Pic.png",
   logo: "/images/mr-logo.png",
   site: "https://moizrajput.vercel.app",
@@ -24,12 +24,29 @@ export const PROFILE = {
 export const CONTACT_ENDPOINT = `https://formsubmit.co/ajax/${PROFILE.email}`;
 
 export const NAV_LINKS = [
-  { id: "workspace", label: "desk" },
-  { id: "about", label: "about" },
-  { id: "experience", label: "experience" },
-  { id: "skills", label: "skills" },
-  { id: "work", label: "work" },
-  { id: "contact", label: "contact" },
+  { id: "about", label: "About" },
+  { id: "work", label: "Work" },
+  { id: "experience", label: "Experience" },
+  { id: "contact", label: "Contact" },
+] as const;
+
+/** Words that cycle in the hero headline. */
+export const HERO_WORDS = ["AI agents", "automations", "RAG systems", "web apps", "vision models"] as const;
+
+/** Scrolling strip under the hero (stack I actually use across the projects). */
+export const STACK_MARQUEE = [
+  "Python",
+  "Next.js",
+  "TypeScript",
+  "FastAPI",
+  "PyTorch",
+  "RAG",
+  "Flask",
+  "Prisma",
+  "OpenCV",
+  "Hugging Face",
+  "Ollama",
+  "Express.js",
 ] as const;
 
 /* ------------------------------------------------------------------ */
@@ -73,6 +90,7 @@ export type TimelineEntry = {
   kind: "work" | "education";
   title: string;
   place: string;
+  location?: string;
   date: string;
   color: string;
   points: string[];
@@ -82,16 +100,18 @@ export type TimelineEntry = {
 export const TIMELINE: TimelineEntry[] = [
   {
     kind: "work",
-    title: "AI Automation, Web Development & Customer Support",
-    place: "Software House",
-    date: "Present",
+    title: "Full-Stack Development & AI Automation Intern",
+    place: "Euroshub",
+    location: "Rawalpindi, Punjab · On-site",
+    date: "Jul 2026 — Present",
     color: "#6e8eef",
     current: true,
     points: [
-      "Building AI automations for business workflows and integrating AI models and agents into applications.",
-      "Developing frontend interfaces and backend services for web applications.",
-      "Communicating with customers, providing technical support and resolving issues.",
-      "Managing support workflows end to end and turning requirements into working features.",
+      "Developing and improving full-stack web applications across frontend and backend.",
+      "Building and integrating APIs and databases with Python, Flask, JavaScript, TypeScript, Next.js and Node.js.",
+      "Exploring AI automation and AI-powered workflows, and integrating AI capabilities into practical applications.",
+      "Debugging, testing and improving application functionality.",
+      "Using Git and GitHub for version control and collaborative development, applying software development best practices.",
     ],
   },
   {
@@ -120,40 +140,6 @@ export const TIMELINE: TimelineEntry[] = [
     points: ["Early focus on programming and CS fundamentals."],
   },
 ];
-
-/* ------------------------------------------------------------------ */
-/* Tech balls — ids refer to components/techIcons.ts. Every item comes */
-/* from the skills list or a project's tech stack.                     */
-/* ------------------------------------------------------------------ */
-
-export const TECH_BALLS = [
-  "python",
-  "javascript",
-  "typescript",
-  "html",
-  "css",
-  "nextjs",
-  "react",
-  "tailwind",
-  "flask",
-  "express",
-  "fastapi",
-  "sqlite",
-  "prisma",
-  "git",
-  "github",
-  "pytorch",
-  "opencv",
-  "pandas",
-  "huggingface",
-  "ollama",
-] as const;
-
-export const HERO_STATS = [
-  { value: "8+", label: "Projects" },
-  { value: "95.32%", label: "mAP@50" },
-  { value: "2026", label: "Available" },
-] as const;
 
 /* ------------------------------------------------------------------ */
 /* Projects                                                            */

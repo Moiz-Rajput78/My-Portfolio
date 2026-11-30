@@ -15,6 +15,7 @@ const config: Config = {
         muted: token("muted"),
         dim: token("dim"),
         line: token("line"),
+        on: token("on"),
         cyan: token("cyan"),
         blue: token("blue"),
         violet: token("violet"),
@@ -23,8 +24,8 @@ const config: Config = {
         green: token("green"),
       },
       fontFamily: {
-        display: ["Parkinsans", "system-ui", "sans-serif"],
-        sans: ["Parkinsans", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        display: ["'Bricolage Grotesque'", "system-ui", "sans-serif"],
+        sans: ["'Bricolage Grotesque'", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
         mono: ["'Geist Mono'", "ui-monospace", "Consolas", "monospace"],
       },
     },

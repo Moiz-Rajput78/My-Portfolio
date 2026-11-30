@@ -1,130 +1,129 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
-import { PROJECT_FILTERS, PROJECTS } from "./data";
+import { PROJECTS, type Project } from "./data";
 import ProjectVisual from "./ProjectVisual";
-import { ArrowRight, ArrowUpRight, GitHubIcon } from "./ui/Icons";
+import { ArrowUpRight, GitHubIcon } from "./ui/Icons";
 import Reveal from "./ui/Reveal";
-import SectionHeading from "./ui/SectionHeading";
-import Tilt from "./ui/Tilt";
 
-type Filter = (typeof PROJECT_FILTERS)[number];
+const FEATURED = PROJECTS.slice(0, 4);
+const ARCHIVE = PROJECTS.slice(4);
 
-/** Hashtag colours rotate like the reference design. */
-const TAG_COLORS = ["text-cyan", "text-violet", "text-pink-400", "text-emerald-400", "text-blue", "text-amber-400"];
+const linkLabel = (p: Project) => (p.linkType === "Live Demo" ? "Live demo" : "View code");
 
-export default function Projects() {
-  const [filter, setFilter] = useState<Filter>("All");
-  const filtered = PROJECTS.filter((p) => filter === "All" || p.filter.includes(filter));
-
+function FeaturedCard({ p, i }: { p: Project; i: number }) {
   return (
-    <section id="work" aria-labelledby="work-title" className="relative py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <SectionHeading
-          id="work-title"
-          index="04"
-          eyebrow="selected work 2026"
-          title="work"
-          intro="These projects showcase my skills through real-world examples. Each one has a short description, its tech stack and a link to the live demo or code — AI agents, RAG assistants, meeting intelligence, computer vision and full-stack web apps."
-        />
-
-        <Reveal className="mt-8 flex flex-wrap items-center gap-3">
-          <div role="group" aria-label="Filter projects" className="glass inline-flex flex-wrap gap-1 rounded-full p-1">
-            {PROJECT_FILTERS.map((f) => (
-              <button
-                key={f}
-                type="button"
-                onClick={() => setFilter(f)}
-                aria-pressed={filter === f}
-                className={`h-9 rounded-full px-4 font-mono text-[11px] uppercase tracking-widest transition duration-300 ${
-                  filter === f ? "bg-gradient-to-r from-cyan to-violet text-white shadow-[0_6px_20px_-6px_rgb(var(--c-violet)/0.8)]" : "text-muted hover:text-fg"
-                }`}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
-          <span className="font-mono text-[11px] text-dim" aria-live="polite">
-            — {filtered.length} builds
-          </span>
-        </Reveal>
-
-        <ul className="mt-12 grid gap-7 md:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((p, i) => (
-            <Reveal as="li" key={p.id} from="zoom" delay={(i % 3) * 120}>
-              <Tilt max={12} className="group h-full rounded-2xl">
-                <article className="flex h-full flex-col rounded-2xl border border-line/10 bg-surface p-5 shadow-[0_30px_80px_-40px_rgb(0_0_0/0.7)] transition-colors duration-300 group-hover:border-violet/40">
-                  {/* preview */}
-                  <div className="relative h-[210px] w-full overflow-hidden rounded-2xl">
-                    {p.image ? (
-                      <Image src={p.image} alt={`${p.title} screenshot`} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover object-top transition duration-700 group-hover:scale-105" />
-                    ) : (
-                      <div className="absolute inset-0" style={{ background: `radial-gradient(120% 120% at 0% 0%, ${p.accent[0]}55, transparent 60%), radial-gradient(120% 120% at 100% 100%, ${p.accent[1]}55, transparent 60%), rgb(var(--c-bg))` }}>
-                        <div className="absolute inset-0 p-4 transition-transform duration-700 group-hover:scale-105">
-                          <ProjectVisual kind={p.visual} a={p.accent[0]} b={p.accent[1]} />
-                        </div>
-                      </div>
-                    )}
-                    <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 font-display text-[11px] font-bold text-white backdrop-blur">{p.no}</span>
-                    {p.badge && (
-                      <span className="absolute bottom-3 left-3 rounded-full bg-gradient-to-r from-cyan to-violet px-2.5 py-1 font-mono text-[9.5px] font-bold uppercase tracking-widest text-white">
-                        {p.badge}
-                      </span>
-                    )}
-                    {/* hover action (like the reference GitHub bubble) */}
-                    <a
-                      href={p.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${p.linkType}: ${p.title}`}
-                      className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-[#1e1b4b] to-black text-white shadow-lg transition hover:scale-110"
-                    >
-                      {p.linkType === "GitHub" ? <GitHubIcon width={18} height={18} /> : <ArrowUpRight width={18} height={18} />}
-                    </a>
-                  </div>
-
-                  <div className="mt-5 flex-1">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan">{p.category}</p>
-                    <h3 className="mt-1.5 font-display text-[22px] font-bold leading-tight text-fg">{p.title}</h3>
-                    <p className="mt-2 text-[14px] leading-[1.65] text-muted">{p.desc}</p>
-                    <p className="mt-3 border-l-2 border-violet/60 pl-3 text-[12.5px] leading-[1.6] text-fg/75">{p.highlight}</p>
-                  </div>
-
-                  <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1" aria-label="Technology stack">
-                    {p.tech.map((t, j) => (
-                      <li key={t} className={`text-[13px] ${TAG_COLORS[j % TAG_COLORS.length]}`}>
-                        #{t.toLowerCase().replace(/[\s.]+/g, "")}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <a
-                    href={p.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`${p.linkType === "Live Demo" ? "btn-primary" : "btn-ghost"} mt-5 h-10 w-fit px-5 text-[13px]`}
-                  >
-                    {p.linkType === "GitHub" && <GitHubIcon width={15} height={15} />}
-                    {p.linkType === "Live Demo" ? "Live Demo" : "View Code"}
-                    <ArrowUpRight />
-                  </a>
-                </article>
-              </Tilt>
-            </Reveal>
-          ))}
-
-          <Reveal as="li" from="zoom">
-            <div className="grid h-full min-h-[320px] place-items-center rounded-2xl border border-dashed border-line/25 p-8 text-center">
-              <div>
-                <div className="font-display text-[22px] font-bold tracking-tight">More in 2026</div>
-                <p className="mt-2 text-[13px] leading-[1.6] text-muted">8 projects shipped • building RAG, vision &amp; full-stack tools daily.</p>
-                <a href="#contact" className="btn-ghost mt-6 h-10 px-5 text-[13px]">
-                  Let&apos;s build <ArrowRight />
-                </a>
+    <Reveal as="li" from="zoom" delay={(i % 2) * 120} className={i % 2 === 1 ? "md:mt-16" : ""}>
+      <a
+        href={p.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${p.title} — ${linkLabel(p)}`}
+        className="group block"
+      >
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-line/15">
+          {p.image ? (
+            <Image
+              src={p.image}
+              alt={`${p.title} screenshot`}
+              fill
+              sizes="(max-width: 768px) 100vw, 600px"
+              className="object-cover object-top transition duration-700 group-hover:scale-105"
+            />
+          ) : (
+            <div
+              className="absolute inset-0"
+              style={{
+                background: `radial-gradient(120% 120% at 0% 0%, ${p.accent[0]}66, transparent 60%), radial-gradient(120% 120% at 100% 100%, ${p.accent[1]}66, transparent 60%), rgb(var(--c-surface))`,
+              }}
+            >
+              <div className="absolute inset-0 p-8 transition-transform duration-700 group-hover:scale-105">
+                <ProjectVisual kind={p.visual} a={p.accent[0]} b={p.accent[1]} />
               </div>
             </div>
-          </Reveal>
+          )}
+          <span className="absolute left-4 top-4 rounded-full bg-black/65 px-3 py-1 font-mono text-[11px] font-bold text-white backdrop-blur">
+            {p.no}
+          </span>
+          <span className="absolute right-4 top-4 grid h-12 w-12 place-items-center rounded-full bg-cyan text-on transition duration-300 group-hover:rotate-45">
+            {p.linkType === "GitHub" ? <GitHubIcon width={20} height={20} /> : <ArrowUpRight width={20} height={20} />}
+          </span>
+        </div>
+
+        <div className="mt-5 flex items-start justify-between gap-4">
+          <div>
+            <h3 className="font-display text-[26px] font-semibold leading-tight tracking-[-0.03em] md:text-[32px]">{p.title}</h3>
+            <p className="mt-2 max-w-[52ch] text-[14.5px] leading-[1.65] text-muted">{p.desc}</p>
+          </div>
+          <span className="mt-1 shrink-0 rounded-full border border-line/25 px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg/80">
+            {p.filter[0]}
+          </span>
+        </div>
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technology stack">
+          {p.tech.slice(0, 5).map((t) => (
+            <li key={t} className="chip">
+              {t}
+            </li>
+          ))}
+        </ul>
+      </a>
+    </Reveal>
+  );
+}
+
+export default function Projects() {
+  return (
+    <section id="work" aria-labelledby="work-title" className="relative px-4 py-24 md:px-8 md:py-32">
+      <div className="mx-auto max-w-7xl">
+        <Reveal className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="eyebrow">02 — Selected work</p>
+            <h2 id="work-title" className="mt-4 font-display text-[44px] font-bold leading-[0.95] tracking-[-0.045em] sm:text-[64px] md:text-[88px]">
+              Things I&apos;ve <span className="serif text-cyan">built.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-[15px] leading-[1.7] text-muted">
+            AI agents, RAG assistants, meeting intelligence, computer vision and full-stack apps — each with a live demo or the code.
+          </p>
+        </Reveal>
+
+        <ul className="mt-16 grid gap-x-10 gap-y-14 md:grid-cols-2">
+          {FEATURED.map((p, i) => (
+            <FeaturedCard key={p.id} p={p} i={i} />
+          ))}
+        </ul>
+
+        {/* Archive */}
+        <Reveal className="mt-28 flex items-baseline justify-between border-b border-line/15 pb-4">
+          <h3 className="font-display text-[28px] font-semibold tracking-[-0.03em] md:text-[40px]">Archive</h3>
+          <a
+            href="https://github.com/Moiz-Rajput78?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted transition hover:text-cyan"
+          >
+            View all on GitHub ↗
+          </a>
+        </Reveal>
+        <ul>
+          {ARCHIVE.map((p, i) => (
+            <Reveal as="li" key={p.id} delay={i * 60}>
+              <a
+                href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${p.title} — ${linkLabel(p)}`}
+                className="group grid grid-cols-[48px_1fr_auto] items-center gap-4 border-b border-line/15 py-5 transition-colors hover:bg-line/[0.03] md:grid-cols-[80px_1fr_220px_auto] md:gap-8 md:px-4 md:py-7"
+              >
+                <span className="font-mono text-[12px] text-dim">{p.no}</span>
+                <span className="font-display text-[20px] font-semibold tracking-[-0.02em] transition-transform duration-300 group-hover:translate-x-2 md:text-[28px]">
+                  {p.title}
+                </span>
+                <span className="hidden font-mono text-[11.5px] uppercase tracking-[0.12em] text-dim md:block">{p.category}</span>
+                <span className="grid h-10 w-10 place-items-center rounded-full border border-line/25 transition duration-300 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-cyan group-hover:text-on">
+                  {p.linkType === "GitHub" ? <GitHubIcon width={16} height={16} /> : <ArrowUpRight width={16} height={16} />}
+                </span>
+              </a>
+            </Reveal>
+          ))}
         </ul>
       </div>
     </section>
