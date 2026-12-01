@@ -24,8 +24,8 @@ const config: Config = {
         green: token("green"),
       },
       fontFamily: {
-        display: ["'Bricolage Grotesque'", "system-ui", "sans-serif"],
-        sans: ["'Bricolage Grotesque'", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        display: ["Outfit", "system-ui", "sans-serif"],
+        sans: ["Figtree", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
         mono: ["'Geist Mono'", "ui-monospace", "Consolas", "monospace"],
       },
     },

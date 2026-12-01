@@ -25,13 +25,31 @@ export const CONTACT_ENDPOINT = `https://formsubmit.co/ajax/${PROFILE.email}`;
 
 export const NAV_LINKS = [
   { id: "about", label: "About" },
-  { id: "work", label: "Work" },
+  { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
-  { id: "contact", label: "Contact" },
 ] as const;
 
-/** Words that cycle in the hero headline. */
-export const HERO_WORDS = ["AI agents", "automations", "RAG systems", "web apps", "vision models"] as const;
+/** Hand-written words that appear next to the circled job title in the hero. */
+export const HERO_NOTES = ["AI agents", "Workflows", "Web apps..."] as const;
+
+/** Pills in the About card. */
+export const SKILLS = [
+  "Python",
+  "Next.js",
+  "TypeScript",
+  "FastAPI",
+  "Flask",
+  "PyTorch",
+  "RAG",
+  "AI Agents",
+  "Workflow Automation",
+  "Computer Vision",
+  "Git & GitHub",
+  "Problem solving",
+] as const;
+
+/** Footer "services" column. */
+export const SERVICE_LINKS = ["AI Automation", "AI Agents & RAG", "Web Apps", "Computer Vision"] as const;
 
 /** Scrolling strip under the hero (stack I actually use across the projects). */
 export const STACK_MARQUEE = [

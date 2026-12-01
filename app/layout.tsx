@@ -40,16 +40,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e0f0c",
+  themeColor: "#121212",
   width: "device-width",
   initialScale: 1,
 };
 
 /**
- * Runs before paint: applies the saved theme (key kept from the original site)
- * and marks JS as available (enables scroll reveals).
+ * Runs before paint: decides whether the 3D room (default) or the classic page is shown,
+ * so the black cover avoids a flash of the classic page, and enables the custom cursor on
+ * devices with a fine pointer.
  */
-const bootScript = `(function(){try{var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('moiz-theme');if(t==='light'){d.setAttribute('data-theme','light');}}catch(e){}})();`;
+const bootScript = `(function(){try{var d=document.documentElement;var q=new URLSearchParams(location.search).get('view');var s=localStorage.getItem('home_view');var v=q==='classic'||q==='3d'?q:(s==='classic'?'classic':'3d');var gl=false;try{var c=document.createElement('canvas');gl=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}if(!gl)v='classic';d.setAttribute('data-view',v);if(window.matchMedia('(pointer:fine)').matches&&innerWidth>768&&v==='classic')d.classList.add('has-cursor');if(v==='3d')d.classList.add('in-room');}catch(e){}})();`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -73,7 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Figtree:wght@100;300;400;500;600;700&display=swap"
           rel="stylesheet"
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
