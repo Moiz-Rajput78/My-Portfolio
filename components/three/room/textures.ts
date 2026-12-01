@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { ARABIC_PHRASE, CN_PHRASE, HELLO, JP_PROVERB, URDU_QUOTE, WELCOME, font } from "./langs";
 
 /**
  * Procedural textures drawn with the 2D canvas — no image assets. Everything is client-only
@@ -340,7 +341,9 @@ export function pagesTexture() {
 const MONO = "ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace";
 
 /** VS Code–style editor window. `cursorOn` toggles the caret so the screen can blink. */
-export function drawIde(g: CanvasRenderingContext2D, w: number, h: number, cursorOn: boolean) {
+export const IDE_CHARS = 400; // enough to reveal the whole sample file
+
+export function drawIde(g: CanvasRenderingContext2D, w: number, h: number, cursorOn: boolean, typed = IDE_CHARS) {
   g.fillStyle = "#1e1e1e";
   g.fillRect(0, 0, w, h);
   // title bar
@@ -407,20 +410,28 @@ export function drawIde(g: CanvasRenderingContext2D, w: number, h: number, curso
     [["#c586c0", "        return"], ["#d4d4d4", " self."], ["#dcdcaa", "summarize"], ["#d4d4d4", "()"]],
   ];
   g.font = `400 14px ${MONO}`;
+  // `typed` = how many characters of the file are visible (the editor "types itself")
+  let left = typed;
+  let caret: [number, number] = [306, 94];
   L.forEach((line, i) => {
+    if (left <= 0 && line.length) return;
     g.fillStyle = "#858585";
     g.fillText(String(i + 1).padStart(2, " "), 272, 94 + i * 22);
     let x = 306;
     line.forEach(([c, t]) => {
+      if (left <= 0) return;
+      const part = t.slice(0, left);
+      left -= t.length;
       g.fillStyle = c;
-      g.fillText(t, x, 94 + i * 22);
-      x += g.measureText(t).width;
+      g.fillText(part, x, 94 + i * 22);
+      x += g.measureText(part).width;
     });
-    if (i === L.length - 1 && cursorOn) {
-      g.fillStyle = "#aeafad";
-      g.fillRect(x + 2, 94 + i * 22 - 13, 2, 17);
-    }
+    caret = [x, 94 + i * 22];
   });
+  if (cursorOn) {
+    g.fillStyle = "#aeafad";
+    g.fillRect(caret[0] + 2, caret[1] - 13, 2, 17);
+  }
   // minimap
   g.fillStyle = "#252526";
   g.fillRect(w - 90, 64, 90, h - 86);
@@ -437,7 +448,19 @@ export function drawIde(g: CanvasRenderingContext2D, w: number, h: number, curso
 }
 
 /** Terminal window for the secondary (portrait) monitor. */
-export function drawTerminal(g: CanvasRenderingContext2D, w: number, h: number, cursorOn: boolean) {
+const LOG_POOL: [string, string][] = [
+  ["#7fc3ff", "POST /agent/run        200  394ms"],
+  ["#7fc3ff", "POST /rag/query        200  171ms"],
+  ["#9aa39a", "embedding batch 32/32 ✓"],
+  ["#7fc3ff", "GET  /health           200    2ms"],
+  ["#e2d98b", "WARN  rerank cache miss"],
+  ["#7fc3ff", "POST /meeting/notes    200  2.1s"],
+  ["#9aa39a", "INFO  vector store synced"],
+  ["#7fc3ff", "POST /agent/run        200  421ms"],
+];
+
+/** Terminal window for the secondary (portrait) monitor; `tick` appends log lines so it scrolls. */
+export function drawTerminal(g: CanvasRenderingContext2D, w: number, h: number, cursorOn: boolean, tick = 0) {
   g.fillStyle = "#0c0f0c";
   g.fillRect(0, 0, w, h);
   g.fillStyle = "#1b1e1b";
@@ -467,14 +490,21 @@ export function drawTerminal(g: CanvasRenderingContext2D, w: number, h: number, 
     ["#8be28b", "25 passed in 3.18s"],
     ["#8be28b", "moiz@dev ~/portfolio $ "],
   ];
+  // keep the prompt last; inject `tick` fresh log lines before it, show only what fits
+  const prompt = lines[lines.length - 1];
+  const seq = [...lines.slice(0, -1)];
+  for (let i = 0; i < tick; i++) seq.push(LOG_POOL[i % LOG_POOL.length]);
+  seq.push(prompt);
+  const rows = Math.floor((h - 70) / 20);
+  const shown = seq.slice(-rows);
   g.font = `400 12px ${MONO}`;
-  lines.forEach(([c, t], i) => {
+  shown.forEach(([c, t], i) => {
     g.fillStyle = c;
     g.fillText(t, 12, 50 + i * 20);
   });
   if (cursorOn) {
     g.fillStyle = "#8be28b";
-    g.fillRect(12 + g.measureText(lines[lines.length - 1][1]).width + 2, 50 + (lines.length - 1) * 20 - 11, 8, 14);
+    g.fillRect(12 + g.measureText(prompt[1]).width + 2, 50 + (shown.length - 1) * 20 - 11, 8, 14);
   }
 }
 
@@ -767,6 +797,184 @@ export function labelTexture(text: string, fg: string, bg: string, w = 256, h = 
       g.textAlign = "center";
       g.textBaseline = "middle";
       g.fillText(text, w / 2, h / 2 + 3);
+    })
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Multilingual decoration (fonts are awaited before the scene mounts) */
+/* ------------------------------------------------------------------ */
+
+/** "Hello" in twelve languages on a cream poster. */
+export function helloPoster() {
+  return once("hello", () =>
+    canvasTex(480, 640, (g, w, h) => {
+      g.fillStyle = "#f4efe3";
+      g.fillRect(0, 0, w, h);
+      g.fillStyle = "#1f2a44";
+      g.fillRect(0, 0, w, 78);
+      g.fillStyle = "#d0ff3e";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.font = font("latin", 34);
+      g.fillText("HELLO, WORLD", w / 2, 40);
+      const cols = 2;
+      HELLO.forEach(([word, lang, f], i) => {
+        const col = i % cols,
+          row = Math.floor(i / cols);
+        const cx = w * (0.27 + col * 0.46),
+          cy = 128 + row * 80;
+        g.fillStyle = ["#d4533b", "#1f2a44", "#2f6b52", "#b8892e", "#6a4a7a", "#2d6a76"][row % 6];
+        g.direction = f === "urdu" || f === "arabic" ? "rtl" : "ltr";
+        const size = word.length > 8 ? 25 : 31;
+        g.font = font(f, f === "urdu" ? size - 4 : size);
+        g.fillText(word, cx, cy, 200);
+        g.direction = "ltr";
+        g.fillStyle = "#6b6657";
+        g.font = font(f === "urdu" || f === "arabic" || f === "hindi" || f === "sc" || f === "jp" || f === "kr" ? f : "latin", 14);
+        g.fillText(lang, cx, cy + 30, 200);
+      });
+    })
+  );
+}
+
+/** Urdu proverb banner: "Hard work has greatness". */
+export function urduBanner() {
+  return once("urdu", () =>
+    canvasTex(760, 240, (g, w, h) => {
+      g.fillStyle = "#14231f";
+      g.fillRect(0, 0, w, h);
+      g.strokeStyle = "#c9a54b";
+      g.lineWidth = 5;
+      g.strokeRect(14, 14, w - 28, h - 28);
+      g.lineWidth = 1.5;
+      g.strokeRect(26, 26, w - 52, h - 52);
+      g.fillStyle = "#f1e7c9";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.direction = "rtl";
+      g.font = font("urdu", 62);
+      g.fillText(URDU_QUOTE, w / 2, h / 2 + 8, w - 120);
+      g.direction = "ltr";
+    })
+  );
+}
+
+/** Gold Arabic calligraphy on black: "ما شاء الله". */
+export function arabicFrame() {
+  return once("arabic", () =>
+    canvasTex(480, 620, (g, w, h) => {
+      g.fillStyle = "#0e0e10";
+      g.fillRect(0, 0, w, h);
+      const gr = g.createLinearGradient(0, 0, w, h);
+      gr.addColorStop(0, "#f3d98a");
+      gr.addColorStop(0.5, "#c9a54b");
+      gr.addColorStop(1, "#f3d98a");
+      g.strokeStyle = gr;
+      g.lineWidth = 4;
+      g.strokeRect(24, 24, w - 48, h - 48);
+      // corner arabesques
+      [[44, 44], [w - 44, 44], [44, h - 44], [w - 44, h - 44]].forEach(([x, y]) => {
+        g.beginPath();
+        g.arc(x, y, 14, 0, Math.PI * 2);
+        g.stroke();
+      });
+      g.fillStyle = gr;
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.direction = "rtl";
+      g.font = font("arabic", 104);
+      g.fillText("ما شاء", w / 2, h / 2 - 70, w - 90);
+      g.fillText("الله", w / 2, h / 2 + 70, w - 90);
+      g.direction = "ltr";
+      void ARABIC_PHRASE;
+    })
+  );
+}
+
+/** Japanese proverb in vertical brush-style type: "Fall seven times, stand up eight". */
+export function japaneseFrame() {
+  return once("jp", () =>
+    canvasTex(360, 520, (g, w, h) => {
+      g.fillStyle = "#f2ead7";
+      g.fillRect(0, 0, w, h);
+      g.fillStyle = "#c8352b";
+      g.beginPath();
+      g.arc(w / 2, 90, 36, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = "#1a1a1a";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.font = font("jp", 54);
+      [...JP_PROVERB].forEach((ch, i) => g.fillText(ch, w / 2, 170 + i * 56));
+      g.font = font("jp", 15);
+      g.fillStyle = "#6b6657";
+      g.fillText("七転び八起き", w / 2, h - 28);
+    })
+  );
+}
+
+/** Chinese hanging scroll: "加油" (keep going). */
+export function chineseScroll() {
+  return once("cn", () =>
+    canvasTex(300, 520, (g, w, h) => {
+      g.fillStyle = "#b3291f";
+      g.fillRect(0, 0, w, h);
+      g.strokeStyle = "#e8c15a";
+      g.lineWidth = 4;
+      g.strokeRect(14, 14, w - 28, h - 28);
+      g.fillStyle = "#f5dc8d";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.font = font("sc", 130);
+      [...CN_PHRASE].forEach((ch, i) => g.fillText(ch, w / 2, 170 + i * 150));
+    })
+  );
+}
+
+/** Welcome mat: Urdu · English · Chinese. */
+export function doormatTexture() {
+  return once("doormat", () =>
+    canvasTex(512, 320, (g, w, h) => {
+      g.fillStyle = "#6a5440";
+      g.fillRect(0, 0, w, h);
+      const r = mulberry32(31);
+      for (let i = 0; i < 2200; i++) {
+        g.fillStyle = `rgba(${r() > 0.5 ? 255 : 0},${r() > 0.5 ? 220 : 0},${r() > 0.5 ? 180 : 0},${0.05 + r() * 0.08})`;
+        g.fillRect(r() * w, r() * h, 2, 1 + r() * 6);
+      }
+      g.strokeStyle = "#f1e7c9";
+      g.lineWidth = 6;
+      g.strokeRect(16, 16, w - 32, h - 32);
+      g.fillStyle = "#f1e7c9";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.direction = "rtl";
+      g.font = font("urdu", 50);
+      g.fillText(WELCOME.urdu, w / 2, 100, w - 100);
+      g.direction = "ltr";
+      g.font = font("latin", 54);
+      g.fillText(WELCOME.en, w / 2, 190, w - 100);
+      g.font = font("sc", 46);
+      g.fillText(WELCOME.cn, w / 2, 264, w - 100);
+    })
+  );
+}
+
+/** Sticky note with one greeting. */
+export function stickyTexture(text: string, fontKey: string, bg: string) {
+  return once(`sticky:${text}:${bg}`, () =>
+    canvasTex(128, 128, (g, w, h) => {
+      g.fillStyle = bg;
+      g.fillRect(0, 0, w, h);
+      g.fillStyle = "rgba(0,0,0,.08)";
+      g.fillRect(0, h - 14, w, 14);
+      g.fillStyle = "#2a2a2a";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.direction = fontKey === "urdu" || fontKey === "arabic" ? "rtl" : "ltr";
+      g.font = font(fontKey, text.length > 6 ? 24 : 34);
+      g.fillText(text, w / 2, h / 2 - 4, w - 14);
     })
   );
 }

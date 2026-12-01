@@ -415,6 +415,23 @@ html[data-view="3d"] .home_cover { display: block; }
 .panel .tl span { font-size: 12px; color: rgba(255, 255, 255, 0.5); letter-spacing: .12em; text-transform: uppercase; }
 @media (max-width: 700px) { .panel { top: auto; height: 62%; bottom: 0; right: 0; left: 0; width: 100%; border-radius: 22px 22px 0 0; } }
 
+/* Snake HUD */
+.game_stats { display: flex; gap: 12px; margin-top: 18px; }
+.game_stats > div { flex: 1; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.2); }
+.game_stats small { display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+.game_stats b { font: 500 30px var(--display); color: var(--accent); }
+.game_panel { bottom: auto; }
+.dpad { position: absolute; z-index: 7; left: 50%; bottom: 76px; transform: translateX(-50%); display: none; grid-template-columns: repeat(3, 54px); grid-template-rows: repeat(2, 54px); gap: 8px; }
+.dpad button { border-radius: 16px; border: 0; background: rgba(28, 28, 30, 0.72); backdrop-filter: blur(14px); color: #fff; font-size: 18px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+.dpad button:active { background: var(--accent); color: var(--accent-ink); }
+.dpad button:nth-child(1) { grid-column: 2; grid-row: 1; }
+.dpad button:nth-child(2) { grid-column: 1; grid-row: 2; }
+.dpad button:nth-child(3) { grid-column: 2; grid-row: 2; }
+.dpad button:nth-child(4) { grid-column: 3; grid-row: 2; }
+.dpad .dpad_start { grid-column: 3; grid-row: 1; font: 700 12px var(--body); background: var(--accent); color: var(--accent-ink); }
+@media (pointer: coarse), (max-width: 900px) { .dpad { display: grid; } }
+@media (max-width: 700px) { .game_panel { display: none; } }
+
 .call { position: absolute; z-index: 7; left: 50%; bottom: 96px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 16px; border-radius: 22px; background: rgba(28, 28, 30, 0.82); backdrop-filter: blur(22px); box-shadow: 0 20px 60px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.14); animation: panel-in .4s both; max-width: calc(100% - 24px); }
 .call .av { width: 44px; height: 44px; border-radius: 14px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; flex: none; }
 .call .who b { display: block; font: 500 16px var(--display); } .call .who span { font-size: 13px; color: rgba(255,255,255,.6); font-weight: 300; }

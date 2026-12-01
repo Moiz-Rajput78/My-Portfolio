@@ -4,11 +4,21 @@ import { Html, RoundedBox } from "@react-three/drei";
 import { createContext, useContext, useEffect, useState, type MutableRefObject, type ReactNode } from "react";
 import * as THREE from "three";
 
-export type HotId = "work" | "about" | "experience" | "call" | "tasks" | "board";
+/** Objects you can click. The first group zooms the camera in; "music" and the lamps are instant toggles. */
+export type HotId = "work" | "about" | "experience" | "call" | "tasks" | "board" | "game" | "sofa" | "music" | "lampDesk" | "lampFloor";
 export type Vec3 = [number, number, number];
 
-/** Shared scene state: are objects clickable, click handler, and the eased 0=day…1=night value. */
-type Ctx = { enabled: boolean; onHot: (id: HotId) => void; night: MutableRefObject<number> };
+/** Shared scene state: clickable?, click handler, eased 0=day…1=night, lamp switches, game-screen flag, door state. */
+type Ctx = {
+  enabled: boolean;
+  onHot: (id: HotId) => void;
+  night: MutableRefObject<number>;
+  lamps: MutableRefObject<{ desk: boolean; floor: boolean }>;
+  /** true while the camera is at the arcade monitor, so it shows the game instead of the terminal */
+  gameOn: MutableRefObject<boolean>;
+  /** true once the visitor has come in — drives the door opening */
+  entered: boolean;
+};
 export const RoomCtx = createContext<Ctx | null>(null);
 export const useRoom = () => {
   const c = useContext(RoomCtx);

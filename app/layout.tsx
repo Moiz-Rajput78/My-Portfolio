@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { PROFILE } from "@/components/data";
+import { LANG_FONTS_URL } from "@/components/three/room/langs";
 import "./globals.css";
 
 const description =
@@ -77,6 +78,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Figtree:wght@100;300;400;500;600;700&display=swap"
           rel="stylesheet"
         />
+        {/* glyph-subset fonts (Urdu, Arabic, Hindi, Chinese, Japanese, Korean) for the 3D room's multilingual wall art */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link href={LANG_FONTS_URL} rel="stylesheet" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       </head>
       <body className="font-sans antialiased" suppressHydrationWarning>

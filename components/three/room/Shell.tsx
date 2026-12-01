@@ -120,32 +120,68 @@ function Window() {
   );
 }
 
+/**
+ * The door swings into the room on its hinges when the visitor arrives, and closes behind him.
+ * Behind it there is a lit hallway so you can see him walk up to the door.
+ */
 function Door() {
+  const { entered } = useRoom();
+  const hinge = useRef<THREE.Group>(null);
+  const hall = useRef<THREE.Group>(null);
+  const t0 = useRef<number | null>(null);
+  const ang = useRef(0);
   const z = 1.4,
     x = -2.82;
   const wood = "#ddd7c9";
+
+  useFrame(({ clock }, dt) => {
+    const now = clock.getElapsedTime();
+    if (entered && t0.current === null) t0.current = now;
+    const el = t0.current === null ? -1 : now - t0.current;
+    const target = el >= 0 && el < 5.4 ? 1.55 : 0; // open for the walk-in, then shut
+    ang.current += (target - ang.current) * Math.min(1, dt * 3.2);
+    if (hinge.current) hinge.current.rotation.y = ang.current;
+    if (hall.current) hall.current.visible = ang.current > 0.04; // the hallway only exists while the door is open
+  });
+
   return (
     <group>
+      {/* hallway behind the door */}
+      <group ref={hall} visible={false}>
+        <mesh position={[-3.5, 0.002, z]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+          <planeGeometry args={[1.4, 1.2]} />
+          <meshStandardMaterial color="#6b5a45" roughness={0.7} />
+        </mesh>
+        <mesh position={[-4.2, 1.0, z]} rotation={[0, Math.PI / 2, 0]}>
+          <planeGeometry args={[1.2, 2.0]} />
+          <meshStandardMaterial color="#5b4f40" roughness={0.95} />
+        </mesh>
+        <pointLight position={[-3.5, 2.0, z]} intensity={1.6} distance={4} color="#ffd9a8" />
+      </group>
+
       {/* casing */}
       <RBox p={[x + 0.03, 1.03, z - 0.5]} s={[0.05, 2.1, 0.08]} c="#f4f2ec" rough={0.45} r={0.004} />
       <RBox p={[x + 0.03, 1.03, z + 0.5]} s={[0.05, 2.1, 0.08]} c="#f4f2ec" rough={0.45} r={0.004} />
       <RBox p={[x + 0.03, 2.08, z]} s={[0.05, 0.08, 1.08]} c="#f4f2ec" rough={0.45} r={0.004} />
-      {/* leaf */}
-      <RBox p={[x, 1.0, z]} s={[0.045, 2.04, 0.86]} c={wood} rough={0.55} r={0.004} />
-      {[
-        [1.55, 0.68, 0.62],
-        [0.55, 0.62, 0.62],
-      ].map(([y, h, w], i) => (
-        <RBox key={i} p={[x + 0.03, y, z]} s={[0.012, h, w]} c="#d3cdbd" rough={0.55} r={0.003} />
-      ))}
-      <RBox p={[x + 0.03, 1.05, z - 0.18]} s={[0.012, 0.012, 0.0]} c={wood} r={0.001} />
-      {/* lever handle + rose */}
-      <Cyl p={[x + 0.045, 1.02, z + 0.36]} r={0.03} h={0.012} rot={[0, 0, Math.PI / 2]} c="#b99a4b" metal={0.95} rough={0.3} seg={20} />
-      <RBox p={[x + 0.09, 1.02, z + 0.31]} s={[0.075, 0.016, 0.1]} c="#b99a4b" metal={0.95} rough={0.28} r={0.006} />
-      {/* hinges */}
-      {[0.25, 1.0, 1.75].map((y) => (
-        <Cyl key={y} p={[x + 0.025, y, z - 0.435]} r={0.012} h={0.1} c="#b99a4b" metal={0.95} rough={0.3} seg={10} />
-      ))}
+
+      {/* leaf pivots about its back edge */}
+      <group ref={hinge} position={[x, 0, z - 0.43]}>
+        <RBox p={[0, 1.0, 0.43]} s={[0.045, 2.04, 0.86]} c={wood} rough={0.55} r={0.004} />
+        {[
+          [1.55, 0.68, 0.62],
+          [0.55, 0.62, 0.62],
+        ].map(([y, h, w], i) => (
+          <group key={i}>
+            <RBox p={[0.03, y, 0.43]} s={[0.012, h, w]} c="#d3cdbd" rough={0.55} r={0.003} />
+            <RBox p={[-0.03, y, 0.43]} s={[0.012, h, w]} c="#d3cdbd" rough={0.55} r={0.003} />
+          </group>
+        ))}
+        <Cyl p={[0.045, 1.02, 0.79]} r={0.03} h={0.012} rot={[0, 0, Math.PI / 2]} c="#b99a4b" metal={0.95} rough={0.3} seg={20} />
+        <RBox p={[0.09, 1.02, 0.74]} s={[0.075, 0.016, 0.1]} c="#b99a4b" metal={0.95} rough={0.28} r={0.006} />
+        {[0.25, 1.0, 1.75].map((y) => (
+          <Cyl key={y} p={[0.025, y, -0.005]} r={0.012} h={0.1} c="#b99a4b" metal={0.95} rough={0.3} seg={10} />
+        ))}
+      </group>
     </group>
   );
 }
